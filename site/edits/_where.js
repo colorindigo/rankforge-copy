@@ -17,7 +17,7 @@
     E21: ['footer .grid', 'footer .grid + div'],
     E29: ['main [aria-label="Campaign steps"]', 'main #campaign-step-panel'],
     E30: ['main li.country-chip'],
-    E34: ['.hero-ink .hero-field'], E36: ['.hero-ink .hero-field'], E39: ['.hero-ink .hero-field'], E40: ['.hero-ink .hero-field'], E41: ['footer .grid ~ div'],
+    E34: ['.hero-ink .hero-field'], E36: ['.hero-ink .hero-field'], E39: ['.hero-ink .hero-field'], E41: ['footer .grid ~ div'],
     E37: ['body > .top-banner > a', 'body > .top-banner + header']
   };
   var docs = {};
