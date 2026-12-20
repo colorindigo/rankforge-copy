@@ -1,0 +1,4 @@
+# кэш ассетов прода: serve.py докачивает его сам
+site/_cache/
+.DS_Store
+__pycache__/

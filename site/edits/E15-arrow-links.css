@@ -1,0 +1,28 @@
+/* E15 · Текстовые ссылки со стрелкой: при наведении стрелка уезжает вбок, текст съезжает за ней
+   Владелец 16.12.2026, по снимку «Buy app installs →»: «это тоже сделать анимационно стрелка вбок текст тже как-то выезжать».
+   Где: главная, 4 ссылки: «Buy app installs» и три «Learn more» в «Three ways to move up».
+   Было: подчёркивание текста без перехода.
+   Стало, при наведении, цепочкой с шагом 0.04 с, каждая часть 0.45 с:
+   • стрелка справа уезжает вправо и гаснет;
+   • текст съезжает вправо на её место (стрелка 16 + зазор 8 = 24 px);
+   • слева въезжает такая же стрелка.
+   Подчёркивание убрано: сигнал теперь — движение. Ширина ссылки не меняется, соседи не двигаются.
+   Уход курсора возвращает всё обратно той же цепочкой в обратном порядке. Фокус с клавиатуры — то же, что наведение.
+   При системной настройке «уменьшить движение» остаётся подчёркивание.
+   Кривые — пара владельца: наведение cubic-bezier(0.72, 0, 0, 1), уход cubic-bezier(1, 0, 0.28, 1).
+   В исходнике: в компоненте текстовой ссылки со стрелкой текст лежит в своём span, стрелка нарисована дважды (левая —
+   aria-hidden). Образец разметки — E15-arrow-links.js. */
+.rfL { position: relative; overflow: hidden; }
+.rfL__t, .rfL__out, .rfL__in { display: inline-flex; transition: transform 0.45s, opacity 0.45s;
+  transition-timing-function: var(--rf-out, cubic-bezier(1, 0, 0.28, 1)); }
+.rfL__in { position: absolute; left: 0; top: 50%; margin-top: -8px; opacity: 0; transform: translateX(-24px); }
+.rfL__t { transition-delay: 0.04s; }
+.rfL__out { transition-delay: 0.08s; }
+@media (prefers-reduced-motion: no-preference) {
+  .rfL:hover, .rfL:focus-visible { text-decoration: none !important; }
+  .rfL:hover :is(.rfL__t, .rfL__out, .rfL__in), .rfL:focus-visible :is(.rfL__t, .rfL__out, .rfL__in) {
+    transition-timing-function: var(--rf-in, cubic-bezier(0.72, 0, 0, 1)); }
+  .rfL:hover .rfL__out, .rfL:focus-visible .rfL__out { transform: translateX(24px); opacity: 0; transition-delay: 0s; }
+  .rfL:hover .rfL__t, .rfL:focus-visible .rfL__t { transform: translateX(24px); }
+  .rfL:hover .rfL__in, .rfL:focus-visible .rfL__in { transform: none; opacity: 1; transition-delay: 0.08s; }
+}

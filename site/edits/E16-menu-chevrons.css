@@ -1,0 +1,25 @@
+/* E16 · Стрелки в меню шапки: смена через фейд снизу вверх и сверху вниз вместо поворота
+   Владелец 16.12.2026, по снимку меню: «стремные акнимации у стрелок, какие-то очень влоб, может из фейда снизу вверхз и
+   сверху вниз делать смену?».
+   Где: шапка на десктопе (от 1024 px), стрелки у «Services», «Platforms», «Solutions», «Resources». На мобильном меню
+   открывается на весь экран и закрывает стрелки, они там не двигались и не двигаются.
+   Было: стрелка крутится на 180° за 0.15 с.
+   Стало:
+   • меню открывается — стрелка вниз уходит вверх и гаснет, снизу из фейда поднимается стрелка вверх;
+   • меню закрывается — стрелка вверх уходит вниз и гаснет, сверху из фейда опускается стрелка вниз.
+   Ход 8 px, 0.35 с — как у надписи и стрелки на кнопках (E12). Новая стрелка отстаёт от старой на 0.04 с: старая успевает
+   погаснуть, и в середине они не складываются в крестик.
+   Кривые — пара владельца: открытие cubic-bezier(0.72, 0, 0, 1), закрытие cubic-bezier(1, 0, 0.28, 1).
+   При системной настройке «уменьшить движение» стрелки меняются без хода.
+   В исходнике: в кнопке меню стоят две стрелки в одной ячейке (lucide chevron-down и chevron-up), видимую выбирает
+   aria-expanded; поворот в style убрать. Образец разметки — E16-menu-chevrons.js. */
+.rfC { display: inline-grid; flex: none; }
+.rfC > span { grid-area: 1 / 1; display: block; transition: transform 0.35s, opacity 0.35s;
+  transition-timing-function: var(--rf-out, cubic-bezier(1, 0, 0.28, 1)); }
+.rfC svg { display: block; transform: none !important; transition: none !important; }
+.rfC > .rfC__dn { transition-delay: 0.04s; }
+.rfC__up { opacity: 0; transform: translateY(8px); }
+[aria-expanded="true"] > .rfC > span { transition-timing-function: var(--rf-in, cubic-bezier(0.72, 0, 0, 1)); }
+[aria-expanded="true"] > .rfC > .rfC__dn { opacity: 0; transform: translateY(-8px); transition-delay: 0s; }
+[aria-expanded="true"] > .rfC > .rfC__up { opacity: 1; transform: none; transition-delay: 0.04s; }
+@media (prefers-reduced-motion: reduce) { .rfC > span { transition: none; } }

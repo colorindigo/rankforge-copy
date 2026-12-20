@@ -1,0 +1,67 @@
+/* E17 · Вопросы: линия под каждым вопросом, при наведении остальные гаснут, плюс поворачивается в минус
+   Где: главная, раздел FAQ «Questions asked before a first campaign», список из шести вопросов справа.
+   Было: линия над первым вопросом (белый 32 %), между вопросами — 18 %, под последним линии нет. При наведении ничего
+   не меняется. Плюс и минус фиолетовые, это два знака шрифта: «+» мгновенно подменяется на «–».
+   Стало (владелец 16.12.2026: «тут наоборот верхнюю убрать и нижнюю добавить линию, а при ховере активную оставлять
+   яркой, а остальные заглушать, также подсвечивать нижнюю полоску чуть сильнее под вопросом»; затем «сильнее затенять при
+   ховере остальные, плюсы белые, и анимацию превращения креста в минус и обратно переделать, топорная»):
+   • линии сверху нет, под последним вопросом линия есть — у каждого вопроса ровно одна, своя, снизу;
+   • плюс белый, в цвет вопроса;
+   • вопрос под мышью остаётся белым, по бледной линии под ним слева направо выезжает белая (--fg), 0.5 с;
+     мышь ушла — белая не едет обратно, а гаснет на месте за 0.3 с («линии под ховером вопроса прям белой», «чтоб она
+     выезжала с изингами слева направо», «а обратно не заезжала, а гасла»). Это отдельная полоска .faq-item::after поверх рамки, сама рамка цвет не меняет;
+   • остальные вопросы, их плюсы и раскрытые ответы гаснут до белого 32 % — тот же тон, что --border-strong;
+     мягко, как в меню (E25): гаснут за 0.45 с, возвращаются за 0.7 с;
+   • плюс → минус: знак собран из двух полосок 12 × 1.5. При раскрытии обе поворачиваются по часовой стрелке и сходятся в
+     одну: горизонтальная — на пол-оборота, вертикальная — на четверть. При закрытии — тем же путём обратно. 0.5 с;
+   • ответ раскрывается и закрывается вместе со знаком: те же 0.5 с и та же кривая. На проде раскрытие шло 0.3 с по своей
+     кривой, а закрытия не было вовсе — ответ исчезал сразу: interpolate-size стоял только у открытого состояния;
+   • кривые: вперёд cubic-bezier(0.72, 0, 0, 1), назад cubic-bezier(1, 0, 0.28, 1);
+   • наведение — только для мыши (hover: hover): на телефоне касание ничего не гасит;
+   • при prefers-reduced-motion всё меняется сразу, без движения.
+   В исходнике: у обёртки списка убрать border-t border-border-strong, у details.faq-item — last:border-b-0; в глобальных
+   стилях — .faq-summary::after (вместо content «+» / «–» две полоски ::before и ::after) и .faq-item::details-content
+   (длительность и кривая); новое правило наведения рядом с .faq-item. */
+[data-lm-page="home"] main :has(> .faq-item) { border-top-width: 0 !important; }
+[data-lm-page="home"] main .faq-item { position: relative; border-bottom-width: 1px !important; }
+[data-lm-page="home"] main .faq-item::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: var(--fg);
+  transform: scaleX(0); transform-origin: left; opacity: 0; pointer-events: none;
+}
+
+[data-lm-page="home"] main .faq-summary { position: relative; padding-right: 48px; }
+[data-lm-page="home"] main .faq-summary::before,
+[data-lm-page="home"] main .faq-summary::after,
+[data-lm-page="home"] main .faq-item[open] > .faq-summary::after {
+  content: ""; position: absolute; right: 6px; top: calc(50% - 0.75px);
+  width: 12px; height: 1.5px; border-radius: 1px; background: currentColor; color: inherit;
+}
+[data-lm-page="home"] main .faq-summary::before { transform: rotate(90deg); }
+[data-lm-page="home"] main .faq-summary::after { transform: rotate(0deg); }
+[data-lm-page="home"] main .faq-item[open] > .faq-summary::before,
+[data-lm-page="home"] main .faq-item[open] > .faq-summary::after { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-lm-page="home"] main .faq-item::after { transition: opacity 0.3s cubic-bezier(1, 0, 0.28, 1), transform 0s 0.3s; }  /* длина сбрасывается, когда линия уже погасла */
+  [data-lm-page="home"] main .faq-item:hover::after { transition: opacity 0.15s linear, transform 0.5s cubic-bezier(0.72, 0, 0, 1); }
+  [data-lm-page="home"] main .faq-summary, [data-lm-page="home"] main .faq-body,
+  [data-lm-page="home"] main .faq-body .text-accent-structural { transition: color var(--rf-dim-out, 0.7s cubic-bezier(0.4, 0, 0.2, 1)); }
+  [data-lm-page="home"] main .faq-summary::before,
+  [data-lm-page="home"] main .faq-summary::after { transition: transform 0.5s cubic-bezier(1, 0, 0.28, 1); }
+  [data-lm-page="home"] main .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    transition: height 0.5s cubic-bezier(1, 0, 0.28, 1), content-visibility 0.5s allow-discrete;
+  }
+  [data-lm-page="home"] main .faq-item[open] > .faq-summary::before,
+  [data-lm-page="home"] main .faq-item[open] > .faq-summary::after,
+  [data-lm-page="home"] main .faq-item[open]::details-content { transition-timing-function: cubic-bezier(0.72, 0, 0, 1); }
+}
+@media (hover: hover) {
+  [data-lm-page="home"] main .faq-item:hover::after { transform: scaleX(1); opacity: 1; }
+  [data-lm-page="home"] main :has(> .faq-item:hover) > .faq-item:not(:hover) > .faq-summary,
+  [data-lm-page="home"] main :has(> .faq-item:hover) > .faq-item:not(:hover) > .faq-body,
+  [data-lm-page="home"] main :has(> .faq-item:hover) > .faq-item:not(:hover) .text-accent-structural {
+    color: var(--border-strong);
+    transition: color var(--rf-dim-in, 0.45s cubic-bezier(0.4, 0, 0.2, 1));
+  }
+}

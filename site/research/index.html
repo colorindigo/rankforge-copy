@@ -1,0 +1,199 @@
+<!doctype html>
+<html data-lm-page="research" lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Первый экран rankforge: четыре идеи</title>
+<link rel="icon" href="/logo-mark.svg">
+<style>
+@font-face{font-family:Onest;src:local("Onest Regular"),local("Onest-Regular"),url(fonts/Onest-Regular.ttf) format("truetype");font-weight:400}
+@font-face{font-family:Onest;src:local("Onest Medium"),local("Onest-Medium"),url(fonts/Onest-Medium.ttf) format("truetype");font-weight:500 600}
+@font-face{font-family:Figtree;src:url(/_next/static/media/de42cfb9a3b980ae-s.p.woff2) format("woff2");font-weight:300 900}
+:root{--page:#17161C;--ink:#0B0B0C;--card:#201F27;--text:#F4F2FA;--soft:#A9A5B8;--violet:#8C54E5;--lilac:#CAABFD;--yellow:#FBC520;
+  --enter:cubic-bezier(.72,0,0,1);--soft-ease:cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--text);font:400 17px/1.5 Onest,-apple-system,system-ui,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;scroll-behavior:smooth}
+body{margin:0}
+a{color:inherit}
+.wrap{max-width:1264px;margin:0 auto;padding:0 24px}
+header{padding:72px 0 8px}
+h1{font-weight:500;font-size:clamp(34px,4.4vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 20px;max-width:17em;text-wrap:balance}
+header p{color:var(--soft);max-width:38em;margin:0 0 28px;text-wrap:pretty}
+h2{font-weight:500;font-size:clamp(28px,3vw,40px);line-height:1.1;letter-spacing:-.022em;margin:0;text-wrap:balance}
+h3{font-weight:500;font-size:17px;margin:0 0 6px}
+.jump{display:flex;gap:8px;flex-wrap:wrap}
+.jump a,.full,.bar button{font:500 15px/20px Onest,-apple-system,system-ui,sans-serif;text-decoration:none;background:var(--card);color:var(--text);border:0;border-radius:14px;corner-shape:squircle;padding:11px 16px;cursor:pointer;transition:background .3s var(--soft-ease)}
+.jump a:hover,.full:hover{background:#2E2C39}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+section.idea{padding:88px 0 0}
+.pick{display:inline-block;vertical-align:middle;margin:-4px 0 0 14px;padding:5px 11px 6px;border-radius:999px;background:rgba(140,84,229,.24);color:var(--lilac);font-size:14px;line-height:1.2;font-weight:500;letter-spacing:0}
+.top{display:flex;gap:24px;justify-content:space-between;align-items:flex-end;margin-bottom:24px}
+.top p{margin:10px 0 0;color:var(--soft);max-width:40em;text-wrap:pretty}
+.full{flex:none;background:var(--text);color:#16151D}
+.full:hover{background:#fff}
+.stage{position:relative;aspect-ratio:1440/900;background:var(--ink);border-radius:32px;corner-shape:squircle;overflow:hidden;container-type:inline-size;isolation:isolate}
+.idea-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero{font-family:Figtree,system-ui,sans-serif;position:absolute;inset:0;text-align:center;color:#fff;pointer-events:none;--u:calc(100cqw/1440)}
+.hero .t{position:absolute;left:calc(312*var(--u));width:calc(816*var(--u));top:calc(247*var(--u));font-weight:500;font-size:calc(64*var(--u));line-height:1.05;letter-spacing:-.03em}
+.hero .k{position:relative;display:block;color:var(--lilac);height:1.05em}
+.hero .k span{position:absolute;inset:0;transition:opacity .45s var(--soft-ease),filter .45s var(--soft-ease)}
+.hero .k span.off{opacity:0;filter:blur(.16em)}
+.hero .s{position:absolute;left:calc(454*var(--u));width:calc(532*var(--u));top:calc(473*var(--u));font-size:calc(18*var(--u));line-height:1.5;color:rgb(255 255 255/.62);text-wrap:balance}
+.hero .b{position:absolute;left:0;right:0;top:calc(594*var(--u));display:flex;justify-content:center;gap:calc(12*var(--u))}
+.hero .b i{font-style:normal;font-weight:600;font-size:calc(15*var(--u));line-height:calc(50*var(--u));height:calc(50*var(--u));padding:0 calc(24*var(--u));border-radius:calc(22*var(--u));corner-shape:squircle;background:#fff;color:#0B0B0C}
+.hero .b i:first-child{background:var(--yellow)}
+.hero .f{position:absolute;left:0;right:0;top:calc(669*var(--u));font-size:calc(14*var(--u));line-height:calc(22*var(--u));color:rgb(255 255 255/.6);white-space:pre}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin:28px 0 36px}
+.facts p{margin:0;color:var(--soft);font-size:16px;line-height:1.5;text-wrap:pretty}
+.refs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ref{min-width:0}
+.ref>a{display:block;border-radius:16px;corner-shape:squircle;overflow:hidden;aspect-ratio:16/10;background:var(--ink)}
+.ref img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s var(--soft-ease)}
+.refs:hover img{opacity:.45}.refs .ref:hover img{opacity:1}
+.ref p{margin:10px 0 0;font-size:15px;line-height:1.4;color:var(--soft);text-wrap:pretty}
+.ref b{font-weight:500;color:var(--text)}
+.ref p a{display:table;margin-top:4px;text-decoration:none;color:var(--lilac)}
+.no{padding:112px 0 120px}
+.no .top{display:block}
+.no .refs{row-gap:32px}
+.bar{display:none}
+body.live{overflow:hidden}
+body.live .wrap{display:none}
+body.live .bar{display:flex}
+iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--ink)}
+.bar{position:fixed;right:16px;bottom:16px;z-index:5;gap:2px;align-items:center;background:#16151D;border-radius:18px;corner-shape:squircle;padding:4px}
+.bar button{background:none;padding:8px 14px;border-radius:14px;color:#C9C5D6}
+.bar button:hover{color:#fff}
+.bar button[aria-pressed=true]{background:#3A3748;color:#fff}
+@media(max-width:860px){.facts,.refs{grid-template-columns:1fr 1fr}.top{display:block}.top .full{display:inline-block;margin-top:16px}section.idea{padding-top:64px}header{padding-top:40px}.stage{border-radius:20px}}
+@media(max-width:520px){.wrap{padding:0 16px}.facts{grid-template-columns:1fr;gap:20px}.bar{left:8px;right:8px;bottom:8px;overflow:auto}.bar button{padding:8px 10px;white-space:nowrap}}
+</style>
+<script src="../edits/edits.js?v=1797780097"></script></head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Как показать «выше в поиске» без графика и ракеты</h1>
+  <p>Четыре живых наброска на месте первого экрана. Событие у всех одно: в заголовке сменилось слово. Мышь тоже действует — проведите по наброску.</p>
+  <nav class="jump" id="jump"></nav>
+</header>
+<main id="ideas"></main>
+<section class="no">
+  <div class="top"><h2>Посмотрел и не взял</h2><p>Всего живьём открыл 34 сайта и шаблона с Awwwards и Framer и просмотрел 24 экрана в Mobbin.</p></div>
+  <div class="refs" id="no"></div>
+</section>
+</div>
+<div class="bar" id="bar"></div>
+<script src="ideas.js"></script>
+<script>
+(function () {
+  var MOB = '?utm_source=claude&utm_medium=ai-assistant&utm_source_platform=mcp', A = 'https://www.awwwards.com/', F = 'https://www.framer.com/marketplace/', M = 'https://mobbin.com/sites/sections/';
+  var WORDS = ['your keyword', 'vpn', 'fitness', 'photo editor', 'meditation', 'budget planner', 'language learning'];
+  var IDEAS = [
+    { id: 'relief', name: 'Рельеф', lead: 'У каждого запроса своя вершина. Кто выше, на того свет ложится первым.',
+      facts: [['Что значит', 'Место в поиске — это высота. Слова «выше» хватает: ни стрелок, ни цифр рисовать не нужно.'],
+        ['Что движется', 'Сменилось слово — загорается его вершина, и свет стекает вниз по линиям высот. Прежняя вершина гаснет.'],
+        ['Мышь', 'Под курсором растёт свой холм, линии обходят его. Курсор ушёл — холм оседает.'],
+        ['Чем платим', 'Самый подробный рисунок из четырёх. На телефоне линии под текстом приходится сильно гасить.']],
+      refs: [['gokyo', 'GOKYO', 'рассвет идёт по горам с вершин вниз', 'https://gokyo.lu', 'Awwwards', A + 'sites/gokyo'], ['terrainlines', 'TerrainLines', 'готовый фон из линий высот, $12', F + 'components/terrainlines/', 'Framer', F + 'components/terrainlines/'], ['greptile', 'Greptile', 'холмы из линий под заголовком', M + 'a147278a-6356-4444-bdd6-cc8ff3866b31' + MOB, 'Mobbin', M + 'a147278a-6356-4444-bdd6-cc8ff3866b31' + MOB]] },
+    { id: 'orbit', name: 'Орбиты', lead: 'Слово в центре, приложения ходят вокруг. Чем ближе к слову, тем выше место.',
+      facts: [['Что значит', 'Кольца — места в выдаче, форма колец — иконка приложения. Ближнее кольцо держит сам заголовок.'],
+        ['Что движется', 'Сменилось слово — с края приходит точка и садится на ближнее кольцо. По кольцу пробегает свет.'],
+        ['Мышь', 'Рядом с курсором кольца и точки становятся ярче.'],
+        ['Чем платим', 'Самая тихая из четырёх. Смысл читается не сразу, зато заголовку ничего не мешает.']],
+      refs: [['indx', 'Indx', 'запрос в центре, ответы тянутся к нему', 'https://www.indx.co', 'Awwwards', A + 'sites/indx'], ['linear', 'Linear', 'свет бежит по тонкому кругу', M + '66f59864-ae93-419b-89c9-e53fbb46a3f3' + MOB, 'Mobbin', M + '66f59864-ae93-419b-89c9-e53fbb46a3f3' + MOB], ['lumora', 'Lumora', 'иконки ходят по дуге вокруг поиска, бесплатный', 'https://lumora-template.framer.ai/', 'Framer', F + 'templates/lumora-workspace/'], ['grok', 'Grok', 'лучи расходятся от центра', M + '30ab578c-5e08-4070-905a-146bc41a8e12' + MOB, 'Mobbin', M + '30ab578c-5e08-4070-905a-146bc41a8e12' + MOB]] },
+    { id: 'field', name: 'Поле', pick: 'Выбрано', lead: 'Сотни одинаковых штрихов медленно оседают. Светлые всё время идут вверх, и поле расступается перед ними.',
+      facts: [['Что значит', 'Выдача — это толпа одинаковых. Кампания поднимает из неё одно приложение.'],
+        ['Что движется', 'Светлые штрихи без остановки поднимаются по колонкам поля и раздвигают его, как курсор. Сменилось слово — снизу с разгоном вылетает самый яркий, со шлейфом.'],
+        ['Мышь', 'Штрихи расступаются под курсором и светлеют.'],
+        ['Чем платим', 'Ближе остальных к прямому «вверх». Похожие поля уже есть у криптосервисов.']],
+      refs: [['deepbook', 'DeepBook', 'поле штрихов, отдельные загораются', 'https://deepbook-v2-wip.webflow.io/', 'Awwwards, сайт дня', A + 'sites/deepbook'], ['kairon', 'Kairon Labs', 'знак проступает из вертикальных линий', 'https://kaironlabs.com/', 'Awwwards', A + 'inspiration/home-hero-animation-https-kaironlabs-com'], ['serif', 'Serif Health', 'штрихи собираются в фигуру и рассыпаются', 'https://www.serifhealth.com/', 'Awwwards', A + 'sites/serif-health']] },
+    { id: 'focus', name: 'Фокус', pick: 'Выбрано, переделано', lead: 'Приложения лежат в глубине тёмными матовыми плитками. Попало в топ — плитка поднимается и загорается.',
+      facts: [['Что значит', 'Верх выдачи — это когда тебя видно. Остальные есть, но их не разглядеть.'],
+        ['Что движется', 'Сменилось слово — плитка под этот запрос выходит из размытия, поднимается и светлеет, как плитка на главной appbooster.com при наведении, только в фиолетовой гамме. Прежняя гаснет и уходит в глубину. Свечения вокруг плиток нет.'],
+        ['Мышь', 'Глубина сдвигается за курсором: ближние сильнее, дальние слабее.'],
+        ['Чем платим', 'Понятнее всех, потому что видны иконки. Но и прямее всех, и знаки внутри нужно рисовать.']],
+      refs: [['exa', 'Exa', 'страницы уходят в глубину', M + 'ee30cdf6-470c-4608-989c-aaf3a0ed33a8' + MOB, 'Mobbin', M + 'ee30cdf6-470c-4608-989c-aaf3a0ed33a8' + MOB], ['profound', 'Profound', 'текст наводится на резкость по словам', M + '8e9ca36d-8eab-485b-a91a-d7ed513ab91b' + MOB, 'Mobbin', M + '8e9ca36d-8eab-485b-a91a-d7ed513ab91b' + MOB], ['autopilot', 'Autopilot', 'карточки висят вокруг героя на разной глубине', 'https://launch.joinautopilot.com', 'Awwwards', A + 'sites/autopilot']] }
+  ];
+  var NO = [
+    ['nodeflow', 'Планета над горизонтом', 'Красиво, но шар или планета стоит у 5 из 58 просмотренных. Пример — шаблон Nodeflow.', 'https://nodeflow.framer.website/', 'Framer', F + 'templates/nodeflow/'],
+    ['primora', 'График или свечи', 'Рост показан буквально. Пример — Primora.', 'https://primora.xyz/', 'Awwwards', A + 'inspiration/hero-section-primora'],
+    ['haven', 'Экран продукта под углом', 'У нас экран платформы уже стоит ниже, выезд вы отклонили. Пример — шаблон HAVEN, $49.', F + 'templates/haven-here/', 'Framer', F + 'templates/haven-here/'],
+    ['nouva', 'Фото горы', 'Смысл тот же, что у рельефа, но картинка не связана со словом. Пример — шаблон Nouva.', 'https://nouva-template.framer.website/', 'Framer', F + 'templates/nouva/'],
+    ['eventide', 'Чёрная дыра', 'Забирает всё внимание у заголовка. Пример — шаблон Eventide.', 'https://eventide.framer.ai/', 'Framer', F + 'templates/eventide/'],
+    ['infinitefield', 'Лента света', 'Собрал на пробу: по диагонали читается как график, стоя — как спираль ДНК. Пример — Infinite Field.', 'https://www.infinitefield.xyz/', 'Awwwards', A + 'inspiration/hero-wave-visualization-infinite-field']
+  ];
+  var $ = function (h) { var t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+  var glue = function (s) { return s.replace(/(^|[\s(«])([А-Яа-яЁё]{1,2}|для|над|под|без|при|или|что|как) (?=\S)/g, '$1$2 ').replace(/(^|[\s ])([А-Яа-яЁё]{1,2}) (?=\S)/g, '$1$2 ').replace(/ —/g, ' —').replace(/(\d) (?=[а-я])/g, '$1 '); };
+  var ref = function (r) { return '<div class="ref"><a href="' + r[3] + '" target="_blank" rel="noreferrer" aria-label="' + r[1] + '"><img src="refs/' + r[0] + '.jpg" alt="" loading="lazy" width="880" height="550"></a><p><b>' + r[1] + '</b>' + (r.no ? '. ' : ' — ') + glue(r[2]) + ' <a href="' + r[5] + '" target="_blank" rel="noreferrer">' + r[4].replace(/ /g, ' ') + '</a></p></div>'; };
+
+  document.querySelectorAll('header p, .no p').forEach(function (p) { p.textContent = glue(p.textContent); });
+
+  // ——— доска
+  var root = document.getElementById('ideas'), jump = document.getElementById('jump'), stages = [];
+  IDEAS.forEach(function (d) {
+    jump.appendChild($('<a href="#' + d.id + '">' + d.name + '</a>'));
+    var s = $('<section class="idea" id="' + d.id + '"><div class="top"><div><h2>' + d.name + (d.pick ? '<span class="pick">' + d.pick + '</span>' : '') + '</h2><p>' + glue(d.lead) + '</p></div><a class="full" href="?live=' + d.id + '">Посмотреть на сайте</a></div>'
+      + '<div class="stage"><div class="hero" lang="en"><div class="t">Rank higher in App Store<br>and Google Play for<span class="k"></span></div><div class="s">A self-serve platform for app developers and marketers: improve your app\'s search positions with targeted keyword and rating campaigns.</div><div class="b"><i>Start free →</i><i>Book a demo</i></div><div class="f">Free keyword tracker  ·  No credit card  ·  iOS and Android</div></div></div>'
+      + '<div class="facts">' + d.facts.map(function (f) { return '<div><h3>' + f[0] + '</h3><p>' + glue(f[1]) + '</p></div>'; }).join('') + '</div><div class="refs">' + d.refs.map(ref).join('') + '</div></section>');
+    root.appendChild(s); stages.push({ d: d, el: s.querySelector('.stage'), k: s.querySelector('.k'), v: 0, w: -1 });
+  });
+  NO.forEach(function (r) { r.no = 1; document.getElementById('no').appendChild($(ref(r))); });
+
+  var live = new URLSearchParams(location.search).get('live');
+  if (IDEAS.some(function (d) { return d.id === live; })) return goLive(live);
+
+  function say(s, n) { var o = s.k.querySelector('span:not(.off)'), e = document.createElement('span'); e.textContent = WORDS[n]; e.className = 'off'; s.k.appendChild(e); e.offsetWidth; e.className = ''; if (o) { o.className = 'off'; setTimeout(function () { o.remove(); }, 460); } }
+  stages.forEach(function (s) {
+    say(s, 3); s.w = 3;
+    var size = function () { var w = s.el.clientWidth, d = Math.max(1.5, Math.min(window.devicePixelRatio || 1, 2)); return [1440, 900, w * d / 1440]; };
+    s.mk = function () { if (!s.st) try { s.st = Ideas.mount(s.el, s.d.id, { size: size, box: function () { return [720, 469, 408, 222]; } }); } catch (e) { console.error(e); } };
+    s.el.addEventListener('pointermove', function (e) { if (!s.st) return; var r = s.el.getBoundingClientRect(), k = 1440 / r.width; s.st.mouse((e.clientX - r.left) * k, (e.clientY - r.top) * k); });
+    s.el.addEventListener('pointerleave', function () { if (s.st) s.st.leave(); });
+    new ResizeObserver(function () { if (s.st) s.st.measure(); }).observe(s.el);
+  });
+  // рисует только тот набросок, который виден больше других
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { stages.forEach(function (s) { if (s.el === e.target) s.v = e.intersectionRatio; }); }); pick(); }, { threshold: [0, .15, .3, .45, .6, .75, .9, 1] });
+  stages.forEach(function (s) { io.observe(s.el); });
+  var act = null;
+  function pick() { var b = stages.slice().sort(function (a, b) { return b.v - a.v; })[0]; b = b.v > 0.12 && !document.hidden ? b : null; if (b === act) return; if (act && act.st) act.st.pause(); act = b; if (b) { b.mk(); if (b.st) { b.st.play(); next(); } } }
+  function next() { if (!act || !act.st) return; act.w = (act.w + 1) % WORDS.length; say(act, act.w); act.st.word(act.w); }
+  setInterval(function () { if (!document.hidden) next(); }, 1400);
+  document.addEventListener('visibilitychange', pick);
+  window.board = { stages: stages, act: function () { return act; } };
+
+  // ——— набросок на самой копии: открывается главная, фон первого экрана подменяется только в этом окне
+  function goLive(id) {
+    document.body.classList.add('live'); var f = document.createElement('iframe'); f.title = 'Главная rankforge с наброском'; f.src = '/'; document.body.insertBefore(f, document.getElementById('bar'));
+    var st = null, bar = document.getElementById('bar'), cur = id, sec, win, doc;
+    bar.appendChild($('<button type="button">← К доске</button>')).onclick = function () { location.href = './#' + cur; };
+    IDEAS.forEach(function (d) { var b = $('<button type="button">' + d.name + '</button>'); b.dataset.id = d.id; b.onclick = function () { set(d.id); }; bar.appendChild(b); });
+    function rect(e) { var a = e.getBoundingClientRect(), s = sec.getBoundingClientRect(); return { x: a.left - s.left, y: a.top - s.top, w: a.width, h: a.height }; }
+    function set(n) {
+      cur = n; history.replaceState(null, '', '?live=' + n); bar.querySelectorAll('[data-id]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === n); }); if (!sec) return;
+      if (st) st.kill();
+      st = Ideas.mount(sec, n, { size: size, box: function () { var h = rect(sec.querySelector('h1')), u = rect(sec.querySelector('.hero-in ul') || sec.querySelector('h1')); return [h.x + h.w / 2, (h.y + u.y + u.h) / 2, Math.min(h.w / 2, 408), (u.y + u.h - h.y) / 2]; } });
+      st.cv.style.height = size()[1] + 'px'; st.play(); window.liveIdea = st;
+    }
+    function size() { var shot = sec.querySelector('.hero-screen'), b = shot ? rect(shot).y : 790; return [Math.round(sec.clientWidth), Math.round(b + 110), Math.max(1.5, Math.min(window.devicePixelRatio || 1, 2))]; }
+    f.onload = function () {
+      win = f.contentWindow; doc = f.contentDocument; var n = 0;
+      (function wait() {
+        var e = doc.querySelector('.hero-ink'); if (!(e && Object.keys(e).some(function (k) { return k.indexOf('__reactFiber') === 0; })) && n++ < 100) return setTimeout(wait, 60);
+        var css = doc.createElement('style'); css.textContent = '.hero-field,.hero-ink>canvas:not(.idea-canvas),#lmEd{display:none!important}.idea-canvas{position:absolute!important;left:0;top:0;width:100%;z-index:1!important;pointer-events:none}'; doc.head.appendChild(css);
+        ['E34', 'E36', 'E39', 'E40'].forEach(function (k) { var h = win.LMEdit && win.LMEdit[k]; if (h) h.off(); });
+        sec = e; set(cur);
+        var box = sec.querySelector('h1 span.relative.block'), last = '';
+        function word() { var w = [].slice.call(box.querySelectorAll('.rfK__w')).pop(), t = w ? w.textContent.trim() : ''; if (!t) { var o = [].filter.call(box.querySelectorAll('span'), function (s) { return s.style.opacity === '1'; })[0]; t = o ? o.textContent.trim() : ''; } var i = WORDS.indexOf(t); if (i >= 0 && t !== last) { last = t; if (st) st.word(i); } }
+        new win.MutationObserver(word).observe(box, { childList: true, subtree: true, attributes: true, attributeFilter: ['style'] });
+        win.addEventListener('pointermove', function (ev) { var r = sec.getBoundingClientRect(); if (st) st.mouse(ev.clientX - r.left, ev.clientY - r.top); }, { passive: true });
+        doc.documentElement.addEventListener('mouseleave', function () { if (st) st.leave(); });
+        new win.ResizeObserver(function () { if (st) { st.measure(); st.cv.style.height = size()[1] + 'px'; } }).observe(sec);
+        new win.IntersectionObserver(function (x) { if (st) x[0].isIntersecting ? st.play() : st.pause(); }).observe(sec.querySelector('h1'));
+      })();
+    };
+    set(id);
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* E08 · Бесконечное движение: чипы стран покачиваются, шевроны под финальным призывом ползут вверх (каталог: motion-for-show)
+   Где: главная — «Move up in the countries you choose», 28 чипов стран; финальный блок «Ready to move your app
+   higher?», значок из трёх шевронов под текстом.
+   Было: каждый чип плавает вверх-вниз по кругу (country-float, 6 с, бесконечно, со сдвигом фазы); шевроны
+   поднимаются и гаснут (cta-chevron-rise, 2.4 с, бесконечно).
+   Стало: чипы стоят; значка шевронов нет — он ничего не сообщает.
+   В исходнике: снять animation у .country-chip; убрать svg с .cta-chevron из финального блока. На сайте уже есть
+   такие же правила под prefers-reduced-motion — их можно сделать обычными. */
+[data-lm-page="home"] .country-chip { animation: none !important; }
+[data-lm-page="home"] svg:has(.cta-chevron) { display: none !important; }

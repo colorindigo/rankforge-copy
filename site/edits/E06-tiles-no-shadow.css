@@ -1,0 +1,54 @@
+/* E06 · Белые плашки: без тени и без перелива, тень — только при наведении на карточки, которые нажимаются (каталог: gray-shadow, double-edge)
+   Решение владельца на lovemobile (01.12.2026) действует и здесь: тени у карточек в покое нет; плашку от фона отделяет
+   её цвет.
+   Где: главная, 21 белая плашка — «Three ways to move up» (3), «How a campaign runs» (панель справа), «Track positions
+   and visibility» (2), «Published campaign results» (3), карусель отзывов (12: четыре отзыва по три раза), и
+   панели-макеты внутри плашек (tile-inner, track-card).
+   Было: у плашек серо-чёрная тень (ink 4 % + ink 30 % на 26/50 px), у вложенных панелей ещё одна (ink 45 %); заливка —
+   перелив белый → сиреневый 4 %.
+   Стало в покое: белая заливка, теней нет.
+   Стало при наведении: тень только у трёх карточек кейсов — они целиком ведут на страницу кейса. Остальные плашки не
+   нажимаются и на мышь не отвечают (владелец 16.12.2026: «в блоках, которые не нажимаются, не нужно делать тень у
+   карточек»).
+   Тень — как у карточек lovemobile (там E16), владелец 16.12.2026: «тут ховер сделать также как на lm и тень разблюреная
+   сильнее и чуть серее, а то слишком фиолетовая, а прозрачность тени тоже бери из LM».
+   • Карточка не двигается; за 0.3 с (ease) вырастает тень 0 53px 79px, плотность 16 %.
+   • Цвет тени: 30 % violet-500 и 70 % серого. Серый — тон приглушённого текста сайта (60 % ink-900 на белом, #6D6D6D):
+     стального, как на lovemobile, в палитре rankforge нет, а по светлоте они совпадают.
+   • Тень проходит под соседними карточками (z-index −1), а не ложится на них.
+   • На проде при наведении были подъём на 1 px и чёрная тень 38 % — их больше нет. Заголовок-ссылка не подчёркивается
+     (владелец 16.12.2026: «подчеркивание убрать у карточек в ссылках»). Появление карточек по очереди при прокрутке
+     остаётся как на проде.
+   • Только для мыши (hover: hover): на телефоне тень после касания не залипает.
+   В исходнике: правила .tile-light / .tile-fill (background, box-shadow), .tile-inner (box-shadow), .tile-link и
+   .tile-link:hover (в transition оставить opacity и transform появления); у ссылки в заголовке карточки кейса убрать
+   group-hover:underline. Тёмные плашки (.ground-ink, .tone-dark) не трогаются. */
+[data-lm-page="home"] .tile-light:not(.ground-ink *):not(.tone-dark *),
+[data-lm-page="home"] .tile-fill:not(.ground-ink *):not(.tone-dark *) {
+  background: var(--color-white-000) !important;
+  box-shadow: none !important;
+}
+[data-lm-page="home"] .tile-inner, [data-lm-page="home"] .track-card { box-shadow: none !important; }
+
+[data-lm-page="home"] main :has(> .tile-link) { isolation: isolate; }
+[data-lm-page="home"] main .tile-link:not(.ground-ink *) {
+  z-index: 0;
+  transition: opacity 0.6s var(--rf-step, 0s), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rf-step, 0s),
+    box-shadow 0.3s ease, z-index 0s 0.3s !important;
+}
+[data-lm-page="home"] main .stagger > .tile-link:nth-child(2) { --rf-step: 0.08s; }
+[data-lm-page="home"] main .stagger > .tile-link:nth-child(3) { --rf-step: 0.16s; }
+[data-lm-page="home"] main .tile-link:not(.ground-ink *):hover { transform: none !important; }
+[data-lm-page="home"] .tile-link h3 > a { text-decoration: none !important; }
+
+@media (hover: hover) {
+  [data-lm-page="home"] main .tile-link:not(.ground-ink *):hover {
+    box-shadow: 0 53px 79px 0 color-mix(in srgb,
+      color-mix(in srgb, var(--color-violet-500) 30%, color-mix(in srgb, var(--color-ink-900) 60%, var(--color-white-000)))
+      16%, transparent) !important;
+    z-index: -1; transition-delay: 0s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lm-page="home"] main .tile-link:not(.ground-ink *) { transition: none !important; }
+}

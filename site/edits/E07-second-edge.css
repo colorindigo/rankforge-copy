@@ -1,0 +1,15 @@
+/* E07 · Второй край: рамка поверх тени у баннера куки и тень у рамки скриншота в хиро (каталог: double-edge)
+   Правило владельца 11.12.2026: тень — тоже край, рамка поверх неё — второй край.
+   Где: главная — баннер куки внизу слева; рамка скриншота платформы в хиро (.hero-screen); белая панель-макет kg-panel
+   внутри плашки «Three ways to move up».
+   Было: баннер куки — тёмная плашка, рамка белым 18 % и тень shadow-lg. Рамка скриншота — кольцо белым 11 %, светлая
+   полоса по верхнему краю 16 % и тень ink 85 % на 40/70 px (на чёрном фоне её не видно).
+   У kg-panel — рамка 1 px и серая тень (0 1px 1px 4 % + 0 10px 24px -20px 18 %) на белой плашке.
+   Стало: у баннера тень без рамки — он лежит поверх страницы; тень та же, что у шапки (E11), в тон сайта. У скриншота одно
+   кольцо: без тени и без полосы (заливка #1C1C1D → #101011 почти равна чёрному фону #0B0B0C, край даёт кольцо). У kg-panel
+   рамка без тени: заливка панели равна белой плашке под ней, рамка и есть край.
+   В исходнике: у баннера куки снять border / border-border и shadow-lg заменить токеном тени плашки; у .hero-screen в
+   box-shadow оставить только inset 0 0 0 1px; у .kg-panel снять box-shadow. */
+[data-lm-page="home"] [aria-label="Cookie notice"] { border-color: transparent !important; box-shadow: var(--rf-plate-shadow) !important; }
+[data-lm-page="home"] .kg-panel { box-shadow: none !important; }
+[data-lm-page="home"] .hero-screen { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-white-000) 11%, transparent) !important; }

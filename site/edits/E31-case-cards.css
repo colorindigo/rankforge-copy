@@ -1,0 +1,9 @@
+/* E31 · Кейсы: понятное время чтения и кнопка по центру
+   Где: главная, «Published campaign results» — три карточки и кнопка под ними.
+   Было: «4 min», «3 min», «3 min» справа от категории — неясно, что это; «All case studies» стояла у левого края.
+   Стало (владелец 16.12.2026: «непонятно, что это время на чтение, посмотри, как подписать»; «это по центру блока всего»):
+   • «4 min read», «3 min read», «3 min read» — принятая подпись времени чтения, без иконки;
+   • кнопка «All case studies» — по центру всего блока.
+   В исходнике: в карточке кейса текст «{n} min» → «{n} min read»; у обёртки кнопки — flex и justify-center. */
+[data-lm-page="home"] main p.font-mono > span.ml-auto::after { content: " read"; }
+[data-lm-page="home"] main div:has(> a.btn[href="/case-studies"]) { display: flex; justify-content: center; }

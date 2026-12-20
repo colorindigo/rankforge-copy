@@ -1,0 +1,17 @@
+/* E09 · Финальный блок: линии и бегущие точки остаются, но у краёв блока растворяются
+   Где: главная, «Ready to move your app higher?» на чёрном фоне, от 1024 px (уже сайт линии не рисует).
+   Было: лучи сходятся к кнопке «Start free», по ним бегут точки; лучи, которым не хватило высоты, обрезаны верхней и нижней
+   кромкой блока.
+   Стало (владелец 16.12.2026: «перенести анимацию и в наш макет, но доработать, чтоб линии, которые не входят в блок, не
+   обрезались, а постепенно уходили в фейд вместе с анимацией»): рисунок и движение те же, к верху, низу и бокам линии
+   плавно гаснут до нуля, вместе с ними — точки. (До этого правка убирала линии совсем.)
+   В исходнике: маска на canvas финального блока — два линейных градиента с mask-composite: intersect. */
+[data-lm-page="home"] main section[data-slot="cta"] > canvas {
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.12) 6%, rgb(0 0 0 / 0.5) 15%, #000 28%, #000 72%, rgb(0 0 0 / 0.5) 85%, rgb(0 0 0 / 0.12) 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 10%, #000 95%, transparent 100%);
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, rgb(0 0 0 / 0.12) 6%, rgb(0 0 0 / 0.5) 15%, #000 28%, #000 72%, rgb(0 0 0 / 0.5) 85%, rgb(0 0 0 / 0.12) 94%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 10%, #000 95%, transparent 100%);
+  -webkit-mask-composite: source-in; mask-composite: intersect;
+}

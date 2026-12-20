@@ -1,0 +1,28 @@
+/* E38 · Таблица «Keyword / Installs» у телефона: на уровне «Your app», с тенью, шире поля внутри, без паузы
+   Владелец 18.12.2026, по снимку таблицы: «этот блок выше поставить и пространства больше по краям внутри и убери паузу,
+   зачем она там?»; следом, по снимку правки: «ещё выше, там где блок Your app, и повесь размытую тень под плашку, чтоб не
+   сливалось».
+   Где: главная, блок «Most searches never scroll to your app», карточка с запросами и установками справа от телефона.
+   Было: карточка свисает ниже телефона на 18 px; поля по бокам 12 px, по высоте 8 px; в шапке значок паузы — он ничего не
+   делает, это не кнопка; под него в каждой строке пустая колонка 24 px.
+   Стало:
+   • карточка поднята к блоку «Your app» в телефоне и стоит по его середине: верх карточки на 88 px ниже верха телефона
+     (на телефоне — на 53 px); «Your app» доезжает туда, когда список в телефоне поднимает его на первое место;
+   • под карточкой та же тень, что у плашки меню (--rf-plate-shadow из E11: размытие 72 px, тон — фиолетовый с чернилами,
+     26 %), чтобы белая карточка не сливалась с белым экраном телефона (E06 снимал с неё тень). Владелец про первую тень:
+     «неровная, нужно сильнее размывать и тон как у плашки меню»;
+   • поля по бокам 20 px, по высоте 10 px (на телефоне — 14 и 9);
+   • паузы и пустой колонки нет, две колонки делят ширину поровну — полосы установок стали шире;
+   • ширина карточки 264 px вместо 226, чтобы полосы не сузились от новых полей.
+   • на телефоне полосы одной ширины, 92 px, и стоят в одну линию; было — по ширине текста, вразнобой.
+   В исходнике: у карточки track-card убрать значок паузы и третью колонку сетки, поменять отступы строк и положение. */
+[data-lm-page="home"] .store-demo .track-card:not(.toggle-card) { top: 88px !important; bottom: auto !important; min-width: 264px !important;
+  box-shadow: var(--rf-plate-shadow, 0 24px 72px -16px color-mix(in srgb, color-mix(in srgb, var(--color-violet-500) 60%, var(--color-ink-900)) 26%, transparent)) !important; }
+[data-lm-page="home"] .store-demo .track-card:not(.toggle-card) > div {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important; column-gap: 12px !important; padding: 10px 20px !important; }
+[data-lm-page="home"] .store-demo .track-card:not(.toggle-card) > div > span:nth-child(3) { display: none !important; }
+@media (max-width: 640px) {
+  [data-lm-page="home"] .store-demo .track-card:not(.toggle-card) { top: 53px !important; bottom: auto !important; min-width: 0 !important; }
+  [data-lm-page="home"] .store-demo .track-card:not(.toggle-card) > div {
+    grid-template-columns: minmax(0, 1fr) 92px !important; column-gap: 8px !important; padding: 9px 14px !important; }
+}

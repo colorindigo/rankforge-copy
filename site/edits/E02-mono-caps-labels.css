@@ -1,0 +1,26 @@
+/* E02 · Остальные моноширинные подписи капсом: меню, подвал, карточки кейсов, форма, баннер акции (каталог: caps-eyebrow)
+   Где: главная —
+   • полоса акции сверху «30% BACK ON YOUR FIRST DEPOSIT»;
+   • карточки «Published campaign results»: строка «// CASE STUDIES · CRYPTO · 4 MIN» и дата «AUGUST 26, 2026»;
+   • «NO CREDIT CARD REQUIRED» под кнопкой финального блока;
+   • подписи полей формы «Talk to a person»: NAME, WORK EMAIL, APP STORE OR GOOGLE PLAY LINK, MAIN STORE COUNTRY,
+     WHAT YOU WANT TO FIX;
+   • меню шапки: «// LATEST» над статьёй в «Resources»; в мобильном меню — заголовок открытого раздела («// SERVICES»,
+     «// PLATFORMS», «// SOLUTIONS», «// RESOURCES»);
+   • заголовки колонок подвала «// SERVICES», «// SOLUTIONS», «// COMPANY», «// LEGAL».
+   Было: моноширинный шрифт, прописные, разрядка 0.06–0.08em, у части — косые черты «//».
+   Стало: шрифт сайта, обычные буквы, без разрядки и без «//». В карточках кейсов убрана ссылка «// Case studies»:
+   весь блок — кейсы, она повторяет заголовок; осталась категория и время чтения.
+   В исходнике: у этих подписей снять font-mono, uppercase и tracking; подписи полей и подвала, набранные капсом в
+   тексте, набрать так: Name, Work email, App Store or Google Play link, Main store country, What you want to fix;
+   Services, Solutions, Company, Legal; в меню — Latest и название раздела без «//». В разметке копии текст меняет парный скрипт E02-mono-caps-labels.js. */
+[data-lm-page="home"] .uppercase.tracking-\[0\.08em\],
+[data-lm-page="home"] main p.font-mono[style*="uppercase"],
+[data-lm-page="home"] main label.font-mono,
+[data-lm-page="home"] body > header span.font-mono.text-eyebrow,
+[data-lm-page="home"] footer span.font-mono.text-eyebrow {
+  font-family: inherit !important;
+  text-transform: none !important;
+  letter-spacing: normal !important;
+}
+[data-lm-page="home"] main p.font-mono > a[href="/blog/category/case-studies"] { display: none !important; }

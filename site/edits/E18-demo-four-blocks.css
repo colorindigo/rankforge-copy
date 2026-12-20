@@ -1,0 +1,27 @@
+/* E18 · «Talk to a person»: четыре обещания в ряд, номер над текстом
+   Где: главная, раздел «BOOK A DEMO» (форма справа), список из четырёх пунктов под текстом слева.
+   Было: четыре строки одна под другой, 14 px, фиолетовая галочка 16 × 16 слева от текста.
+   Стало (владелец 16.12.2026: «тут поделить на 4 блока в ряд», «в блоках шрифт чуть мельче», затем «01. 02. и так далее
+   вместо галочек и без бордера»):
+   • четыре колонки равной ширины в один ряд, шаг 16; до текста сверху 32, как на проде;
+   • над текстом номер «01.», «02.», «03.», «04.» — белый (--fg), кегль и начертание заголовков шагов выше
+     (clamp(18px, 1.5vw, 22px), 500), цифры одной ширины; без рамки; до текста 8;
+   • текст 13 px, межстрочный 1.5;
+   • на 1024–1199 и на телефоне уже 640 — две в ряд: четыре колонки там уже 110 px, текст рвётся по слову.
+   Текст пунктов не менялся.
+   В исходнике: у ul — ol и grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 (xl здесь — от 1200); у li —
+   flex-col, gap-2; вместо иконки Check — номер с нулём впереди и точкой; у текста font-size 13px, line-height 1.5 вместо
+   14 / 1.6. */
+[data-lm-page="home"] main div:has(+ .tile-light form) > ul:has(> li > svg.lucide-check) {
+  display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px !important; counter-reset: rf-demo;
+}
+[data-lm-page="home"] main div:has(+ .tile-light form) > ul > li { flex-direction: column; gap: 8px !important; counter-increment: rf-demo; }
+[data-lm-page="home"] main div:has(+ .tile-light form) > ul > li > svg.lucide-check { display: none !important; }
+[data-lm-page="home"] main div:has(+ .tile-light form) > ul > li:has(> svg.lucide-check)::before {
+  content: counter(rf-demo, decimal-leading-zero) "."; color: var(--fg); font-size: clamp(18px, 1.5vw, 22px); line-height: 1.35;
+  font-weight: 500; letter-spacing: -0.02em; font-variant-numeric: tabular-nums;
+}
+[data-lm-page="home"] main div:has(+ .tile-light form) > ul > li > span { font-size: 13px !important; line-height: 1.5 !important; text-wrap: pretty; }
+@media (min-width: 640px) and (max-width: 1023.98px), (min-width: 1200px) {
+  [data-lm-page="home"] main div:has(+ .tile-light form) > ul:has(> li > svg.lucide-check) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

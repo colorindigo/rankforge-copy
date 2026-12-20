@@ -1,0 +1,12 @@
+/* ОТКЛОНЕНО владельцем 16.12.2026: «тут все же карусель оставить». Отзывы едут, как на проде.
+   E10 · «What clients say»: четыре отзыва бегут по кругу в три колонки, каждый показан трижды (каталог: motion-for-show, invented-proof)
+   Где: главная, «Real apps, real campaigns, real numbers».
+   Было: три колонки по 4 карточки бегут вверх без остановки (wall-run, 44 с), край затухает маской. Уникальных
+   отзывов четыре (Rene, Dave J, Jenny Wu, Mia): каждый стоит на стене по три раза, и стена выглядит как двенадцать.
+   Стало: стена стоит, каждый отзыв один раз — две колонки по два.
+   В исходнике: рендерить каждый отзыв один раз, без дублей для петли; снять animation у .wall-run, mask-image и
+   max-height у .wall-mask. Если отзывов станет больше — колонок может стать три. */
+[data-lm-page="home"] .wall-run { animation: none !important; transform: none !important; }
+[data-lm-page="home"] .wall-mask { -webkit-mask-image: none !important; mask-image: none !important; max-height: none !important; }
+[data-lm-page="home"] .wall-run > :nth-child(n+3) { display: none !important; }
+[data-lm-page="home"] .wall-mask > :nth-child(3) { display: none !important; }

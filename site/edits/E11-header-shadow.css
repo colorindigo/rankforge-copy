@@ -1,0 +1,40 @@
+/* E11 · Шапка и её выпадающие меню: тень в тон сайта и размытая, как на Wise Wolves и lovemobile (каталог: gray-shadow)
+   Владелец 14.12.2026: «по меню сверху, тень не должна быть серая … и более размытая как на вайсулвс мы делали».
+   Где: главная — шапка, когда под ней светлый раздел (класс header-light на body: шапка становится светлой плашкой),
+   и три выпадающих меню шапки (Services, Solutions, Company).
+   Было: шапка — 0 8px 20px -14px, чернила 30 % (серая, короткая). Выпадающие меню объявляют --shadow-overlay (0 8px 24px,
+   чернила 10 %), но тень не рисуется вовсе (вычисленное значение none): меню цвета #F7F7F7 лежит на странице того же цвета,
+   и края у него нет.
+   Стало: одна тень на шапку и её меню (меню висит поверх страницы, его заливка равна фону — край даёт тень, не рамка) — 0 24px 72px -16px, плотность 26 %, цвет — смесь violet-500 60 % и ink-900 40 %
+   (тон сайта: фиолетовый акцент на чернилах). Геометрия и плотность — те же, что у плашки шапки Wise Wolves
+   (0 24px 72px -16px, 26 %); там цвет — navy, здесь — свой фиолетовый.
+   Смена тона шапки — одним движением (владелец 16.12.2026: «и мигает, когда переход фона происходит»). Было: фон 0.2 с,
+   ссылки меню 0.15 с, у каждого своя кривая: подпись на миг совпадала с фоном и пропадала. Стало: фон, тень, логотип, ссылки
+   меню, контур и подпись «Log in» — 0.3 с cubic-bezier(1, 0, 0.28, 1), с одного кадра.
+   Подложка при прокрутке (владелец 16.12.2026: «при скролле более плавно проявлять подложку под меню»). Было: наверху
+   страницы шапка прозрачная, на 4-м пикселе прокрутки тёмная подложка появлялась за 0.3 с по крутой кривой — щелчком.
+   Стало: подложка — отдельный слой ::before под содержимым шапки, проявляется и уходит прозрачностью за 0.9 с,
+   cubic-bezier(0.4, 0, 0.2, 1). Цвет подложки (тёмная ↔ светлая) меняется отдельно, вместе с подписями, как написано выше.
+   В исходнике: фон шапки перенести на ::before, у header-top менять его opacity, а не background; токен тени плашки
+   (--shadow-plate) и правило body.header-light > header { box-shadow }; --shadow-overlay
+   внутри шапки — тот же токен. */
+:root {
+  --rf-plate-shadow: 0 24px 72px -16px color-mix(in srgb, color-mix(in srgb, var(--color-violet-500) 60%, var(--color-ink-900)) 26%, transparent);
+}
+[data-lm-page="home"] body > header {
+  --rf-tone: 0.3s cubic-bezier(1, 0, 0.28, 1);
+  transition: box-shadow var(--rf-tone) !important;
+  background: transparent !important;
+}
+[data-lm-page="home"] body > header::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-color: color-mix(in srgb, var(--color-white-000) 6%, var(--color-ink-900));
+  transition: background-color var(--rf-tone), opacity 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-lm-page="home"] body.header-light > header::before { background-color: var(--color-paper-200); }
+[data-lm-page="home"] body.header-top:not(.header-light) > header::before { opacity: 0; }
+[data-lm-page="home"] body > header img[src^="/logo"] { transition: filter var(--rf-tone) !important; }
+[data-lm-page="home"] body > header nav > a, [data-lm-page="home"] body > header nav > div > button { transition: color var(--rf-tone); }
+[data-lm-page="home"] body.header-light > header { box-shadow: var(--rf-plate-shadow) !important; }
+[data-lm-page="home"] body > header { --shadow-overlay: var(--rf-plate-shadow); }
+[data-lm-page="home"] body > header .rounded-card.bg-bg-card { box-shadow: var(--rf-plate-shadow) !important; }
