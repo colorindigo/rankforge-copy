@@ -163,7 +163,7 @@ iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:var(--i
 
   // ——— набросок на самой копии: открывается главная, фон первого экрана подменяется только в этом окне
   function goLive(id) {
-    document.body.classList.add('live'); var f = document.createElement('iframe'); f.title = 'Главная rankforge с наброском'; f.src = '/'; document.body.insertBefore(f, document.getElementById('bar'));
+    document.body.classList.add('live'); var f = document.createElement('iframe'); f.title = 'Главная rankforge с наброском'; f.src = '../'; document.body.insertBefore(f, document.getElementById('bar'));
     var st = null, bar = document.getElementById('bar'), cur = id, sec, win, doc;
     bar.appendChild($('<button type="button">← К доске</button>')).onclick = function () { location.href = './#' + cur; };
     IDEAS.forEach(function (d) { var b = $('<button type="button">' + d.name + '</button>'); b.dataset.id = d.id; b.onclick = function () { set(d.id); }; bar.appendChild(b); });

@@ -21,6 +21,8 @@
 - `tools/handoff.py` — собрать `EDITS.md` (и с `--zip` архив для Полины):
   `python3 -I tools/handoff.py --status согласовано --zip`. Если правки новее счёта `_where.json`, сборка
   останавливается.
+- `tools/pages.py` — статичная версия для GitHub Pages, смотреть в браузере без запуска: https://colorindigo.github.io/rankforge-copy/.
+  `python3 -I tools/pages.py --push` при работающей копии (serve.py 4185): пути под /rankforge-copy/, картинки оптимизатора — файлами в `_img/`, ссылки на страницы, которых в копии нет, — на прод, политика безопасности — тегом meta. Выкладывается в ветку `gh-pages`.
 
 - `site/research/` — доска с четырьмя набросками для первого экрана (17.12.2026): http://localhost:4185/research/. `ideas.js` — сами
   наброски (WebGL2), `index.html` — доска и показ наброска на копии главной (`?live=relief|orbit|field|focus`), `refs/` — снимки примеров.

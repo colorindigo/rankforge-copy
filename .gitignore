@@ -2,3 +2,4 @@
 site/_cache/
 .DS_Store
 __pycache__/
+pages-dist/
