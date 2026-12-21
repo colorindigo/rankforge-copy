@@ -1,0 +1,7 @@
+/* E03 · «How a campaign runs»: номер шага дважды — в кружке и в подписи «01 / plan» (каталог: section-numbers, echo-text)
+   Где: главная, «How a campaign runs», три шага слева.
+   Было: кружок 1 / 2 / 3 и над заголовком шага фиолетовая подпись «01 / plan», «02 / run», «03 / hold».
+   Номер повторяет кружок, слово повторяет заголовок («plan» над «Choose your keywords»).
+   Стало: кружок с номером и заголовок шага.
+   В исходнике: убрать span.text-accent-violet над заголовком шага в списке шагов (tablist «Campaign steps»). */
+[data-lm-page="home"] [aria-label="Campaign steps"] span.text-accent-violet { display: none !important; }

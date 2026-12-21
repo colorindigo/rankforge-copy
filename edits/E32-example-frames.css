@@ -1,0 +1,27 @@
+/* E32 · «Get indexed» и «App ratings»: примеры в рамках, как у карточки «Keyword boosting» над ними
+   Где: главная, «Three ways to move up», две нижние карточки.
+   Было: список приложений и рейтинг лежали прямо на белой карточке, над заголовком и кнопками, без своего края.
+   Стало (владелец 16.12.2026: «тут тоже в бордеры завернуть блоки, как выше, чтоб не сливалось с кнопками под ними»):
+   • у обоих примеров рамка 1 px, тот же тон, что у примера «Keyword boosting» (rgb(16 24 21 / 0.08)), угол 18 (сквиркл 33),
+     без тени и заливки; внутри отступ 16;
+   • рамки в ряду одной высоты, заголовки и кнопки под ними — на одной линии: описание держит место под две строки;
+   • у рейтинга полосы распределены по высоте рамки, линия над оценкой — 8 %, в тон рамки.
+   Тексты не менялись. На телефоне карточки идут одна под другой, отступ внутри рамки 12.
+   В исходнике: обёртке примера (div.relative.mb-10) — рамка, скругление и отступ; flex-1 на десктопе. */
+[data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 {
+  display: flex; flex-direction: column; border: 1px solid rgb(16 24 21 / 0.08); border-radius: 18px; padding: 12px 12px 4px; margin-bottom: 32px;
+}
+[data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10:has(.h-11) { padding: 0; }
+[data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 > div { flex: 1; }
+[data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10:has(.h-11) > div > .grid { background: transparent; }  /* белые углы примера не закрывают рамку */
+[data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 .border-t { border-color: rgb(16 24 21 / 0.08); }
+@supports (corner-shape: squircle) {
+  [data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 { border-radius: 33px; corner-shape: squircle; }
+}
+@media (min-width: 1024px) {
+  [data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 { flex: 1; padding: 16px 16px 8px; }
+  [data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 + div > p { min-height: 2lh; }
+  [data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10:has(.h-11) > div > .grid { height: 100%; padding: 20px; grid-template-rows: auto 1fr; gap: 16px; }
+  [data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 .border-t { display: flex; flex-direction: column; padding-top: 20px; }
+  [data-lm-page="home"] main .services-bento .tile-light.lg\:col-span-6 > .mb-10 .border-t > .mt-3 { flex: 1; align-content: space-between; margin-top: 24px; }
+}

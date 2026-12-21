@@ -1,0 +1,8 @@
+/* E42 · «App ratings»: описание в две строки
+   Где: главная, блок услуг, вкладка «App ratings» — заголовок, описание и кнопки «Start a rating campaign» и «Learn more».
+   Было: «Ratings from users who install your app, added to a campaign.» одной строкой во всю колонку (414 px из 512).
+   Стало (владелец 19.12.2026: «в две строчки текст описание»): описание шириной не больше 19 кеглей (285 px), перенос
+   встаёт после запятой — «Ratings from users who install your app, / added to a campaign.»: первая строка у заголовка
+   длинная, вторая короче, смысловые части не рвутся. Текст прежний.
+   В исходнике: у описания этой вкладки max-width: 19em и text-wrap: wrap. */
+[data-lm-page="home"] main div.relative:has(> div > a[href="https://rankforge.com/buy-app-ratings"]) > h3 + p { max-width: 19em; text-wrap: wrap; }

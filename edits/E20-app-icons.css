@@ -1,0 +1,18 @@
+/* E20 · Иконки приложений в примерах: рисунок по названию, все пять в одном стиле
+   Где: главная — экран телефона в первом экране, «Three ways to move up» (выдача «free vpn» и карточка «Your app»),
+   «Run it yourself…» (строка с местом приложения) и остальные примеры, где стоят Veil, Cloak, Tunnel, Relay и Your app.
+   Было: пять картинок в разной манере: тонкие линии у Tunnel, тени и детали у Cloak, градиент у Relay, контурная буква у
+   Your app. В размере 34 px детали слипаются.
+   Стало (владелец 16.12.2026: «иконки норм сделай относительно названий, приблизительно в одном стиле»): один приём на
+   все — ровный фон, крупный белый знак и второй тон того же цвета, без линий, теней и градиентов:
+   • Veil — круг, наполовину закрытый вуалью; • Cloak — фигура в плаще с капюшоном; • Tunnel — арка в арке;
+   • Relay — сигнал через узлы; • Your app — буква A.
+   Цвета фонов — те, что уже заданы этим приложениям в коде первого экрана (#3D6BD6, #1F8F7A, #D2702A, #C24560), у
+   Your app — фиолетовый сайта #8C54E5.
+   В исходнике: заменить файлы /mock/apps/veil, cloak, tunnel, relay, you на SVG из папки edits/icons (в примерах других
+   страниц встанут те же рисунки). У приложений не с главной (Vault, Aura, Savor и других) иконки прежние. */
+[data-lm-page="home"] [style*="/rankforge-copy/mock/apps/veil.webp"] { background-image: url(icons/veil.svg) !important; }
+[data-lm-page="home"] [style*="/rankforge-copy/mock/apps/cloak.webp"] { background-image: url(icons/cloak.svg) !important; }
+[data-lm-page="home"] [style*="/rankforge-copy/mock/apps/tunnel.webp"] { background-image: url(icons/tunnel.svg) !important; }
+[data-lm-page="home"] [style*="/rankforge-copy/mock/apps/you.webp"] { background-image: url(icons/you.svg) !important; }
+[data-lm-page="home"] [style*="/rankforge-copy/mock/apps/relay.webp"] { background-image: url(icons/relay.svg) !important; }

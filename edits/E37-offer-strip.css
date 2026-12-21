@@ -1,0 +1,94 @@
+/* E37 · Полоса акции сверху: при наведении растёт вниз, красится в фиолетовый, «Claim it» становится кнопкой
+   Владелец 18.12.2026, по снимку полосы «30% back on your first deposit · Claim it →»: «этот блок нужно сделать прикольнее,
+   по ховеру он может чуть разъезжаться вниз, но при этом только сдвигая немного меню вниз, плашку красить анимационно в
+   фиолетовый и стрелку с кнопкой анимировать лучше».
+   Где: главная, жёлтая полоса акции над шапкой.
+   Было: при наведении только подчёркивание «Claim it».
+   Стало, при наведении на ссылку полосы:
+   • полоса вырастает вниз с 40 до 60 px, текст остаётся по её центру (владелец 20.12.2026: «баннер ещё чуть больше
+     раздвигать, а то как баг кажется» — при 10 px рост читался как дёрганье вёрстки, а не как движение);
+   • шапка с меню сдвигается вниз на те же 20 px поверх первого экрана, страница под ней не двигается;
+   • фиолетовый (--accent-violet, #8C54E5) заливает полосу из точки, где курсор вошёл, в обе стороны за 0.7 с: вошли
+     посередине — расходится в стороны, с края — идёт через всю полосу; текст под ним становится белым (владелец 19.12.2026:
+     «перекрас делать в точке, где курсор: если это центр, то в разные стороны разъезжается»);
+   • за «Claim it» вырастает жёлтая кнопка (--accent) с чернильной надписью — жёлтый остаётся в полосе только в кнопке;
+   • буквы «Claim it» по очереди уезжают вверх, снизу поднимаются такие же (шаг 0.02 с);
+   • стрелка уезжает вправо, слева въезжает такая же.
+   • текст и кнопка чуть расходятся: текст на 8 px влево, кнопка на 8 px вправо.
+   Уход курсора: полоса и шапка возвращаются, фиолетовый стягивается в точку, где курсор вышел. Простое гашение не
+   годится: фиолетовый поверх жёлтого на полпути даёт грязно-бежевый. Кнопка возвращается к «Claim it →» сразу, а не когда
+   фиолетовый ушёл: жёлтая подложка сжимается в центр за 0.3 с без гашения, надпись становится белой, буквы и стрелка
+   возвращаются за 0.3 с (владелец: «кнопка чтоб возвращалась раньше в состояние текст со стрелкой, а не когда форма
+   пропадает»).
+   Кнопка закрытия полосы эффект не запускает. Только на устройствах с мышью; при «уменьшить движение» — как было.
+   Кривые — пара владельца: вперёд cubic-bezier(0.72, 0, 0, 1), назад cubic-bezier(1, 0, 0.28, 1).
+   В исходнике: компонент полосы акции — слой заливки под ссылкой, его фиолетовая копия с белым текстом (aria-hidden),
+   «Claim it» по буквам и стрелка дважды; шапке — translate при наведении на ссылку полосы. Образец разметки —
+   E37-offer-strip.js. */
+/* без мыши и при «уменьшить движение» — полоса как была: копии и подложка кнопки скрыты */
+.rfP__v, .rfP__pill, .rfP__ch > span + span, .rfP__ar > svg + svg { display: none; }
+.rfP__ch { display: inline; }
+.rfP__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .rfP__v { display: block; }
+  .rfP__pill, .rfP__ch > span + span, .rfP__ar > svg + svg { display: inline-block; }
+  .rfP__ar > svg + svg { display: block; }
+  .rfP {
+    --rfP-in: cubic-bezier(0.72, 0, 0, 1);
+    --rfP-out: cubic-bezier(1, 0, 0.28, 1);
+    --rfP-grow: 20px;   /* = сдвиг шапки ниже */
+    background: transparent !important;
+  }
+  /* слой заливки: растёт вниз, не трогая поток страницы */
+  .rfP__plate { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: var(--accent); z-index: -1;
+    transition: height 0.45s var(--rfP-out); }
+  .rfP { isolation: isolate; }
+  .rfP > a { position: relative; }
+  .rfP__row { transition: transform 0.45s var(--rfP-out); }
+  .rfP > button { transition: transform 0.45s var(--rfP-out), opacity 0.15s !important; }
+
+  /* фиолетовая копия: раскрывается из точки входа курсора, стягивается в точку выхода; края заливки ведёт
+     E37-offer-strip.js от того места, где они сейчас, поэтому быстрый заход и уход не дают скачка */
+  .rfP__v { position: absolute; left: 0; right: 0; top: 0; height: 40px; overflow: hidden; pointer-events: none;
+    background: var(--accent-violet); color: #fff; clip-path: inset(0 100% 0 0);
+    transition: height 0.45s var(--rfP-out); }
+  /* текст и кнопка сходятся обратно, когда подложка кнопки уже сжалась: иначе она наезжает на текст */
+  .rfP__row > span:first-child, .rfP__cta { transition: transform 0.45s var(--rfP-out) 0.12s; }
+
+  /* «Claim it»: кнопка, буквы, стрелка */
+  .rfP__cta { position: relative; display: inline-flex; align-items: center; gap: 4px; text-decoration: none !important; }
+  .rfP__pill { position: absolute; inset: -6px -12px; border-radius: 13px; background: var(--accent); opacity: 0;
+    transform: scale(0);
+    /* на уходе подложка сжимается в центр и пропадает, когда её уже нет: гашение поверх фиолетового давало коричневый */
+    transition: transform 0.3s var(--rfP-out), opacity 0s linear 0.3s; }
+  .rfP__v .rfP__cta { transition: transform 0.45s var(--rfP-out) 0.12s, color 0.3s var(--rfP-out); }
+  .rfP__lab, .rfP__ar { position: relative; display: inline-flex; }
+  .rfP__ch { position: relative; display: inline-block; overflow: hidden; vertical-align: top; }
+  .rfP__ch > span { display: inline-block; transition: transform 0.3s var(--rfP-out); transition-delay: calc(var(--i) * 0.012s); }
+  .rfP__ch > span + span { position: absolute; left: 0; top: 0; transform: translateY(105%); }
+  .rfP__ar { overflow: hidden; }
+  .rfP__ar > svg { transition: transform 0.3s var(--rfP-out), opacity 0.3s var(--rfP-out); }
+  .rfP__ar > svg + svg { position: absolute; left: 0; top: 0; transform: translateX(-120%); opacity: 0; }
+
+  /* наведение на ссылку полосы */
+  .rfP:has(> a:hover) .rfP__plate, .rfP:has(> a:hover) .rfP__v { height: calc(40px + var(--rfP-grow)); transition-timing-function: var(--rfP-in); transition-duration: 0.5s; }
+  .rfP:has(> a:hover) .rfP__row, .rfP:has(> a:hover) > button { transform: translateY(calc(var(--rfP-grow) / 2)); transition-timing-function: var(--rfP-in); transition-duration: 0.5s; }
+  .rfP:has(> a:hover) .rfP__row > span:first-child { transform: translateX(-8px); transition: transform 0.5s var(--rfP-in); }
+  .rfP:has(> a:hover) .rfP__cta { transform: translateX(8px); transition: transform 0.5s var(--rfP-in); }
+  .rfP:has(> a:hover) .rfP__pill { opacity: 1; transform: none; transition: transform 0.45s var(--rfP-in) 0.08s, opacity 0.3s var(--rfP-in) 0.08s; }
+  .rfP:has(> a:hover) .rfP__v .rfP__cta { color: var(--fg-on-accent, #0b0b0c); transition: transform 0.5s var(--rfP-in), color 0.2s var(--rfP-in) 0.08s; }
+  .rfP:has(> a:hover) .rfP__ch > span { transform: translateY(-105%); transition-timing-function: var(--rfP-in); transition-delay: calc(0.1s + var(--i) * 0.02s); }
+  .rfP:has(> a:hover) .rfP__ch > span + span { transform: none; }
+  .rfP:has(> a:hover) .rfP__ar > svg { transform: translateX(120%); opacity: 0; transition-timing-function: var(--rfP-in); transition-delay: 0.12s; }
+  .rfP:has(> a:hover) .rfP__ar > svg + svg { transform: none; opacity: 1; transition-delay: 0.2s; }
+
+  /* шапка сдвигается вниз на рост полосы и только она: первый экран остаётся на месте */
+  /* переход шапки дописан к переходу тени из E11, а не заменяет его */
+  html[data-lm-page="home"] body:has(> .rfP) > header {
+    transition: box-shadow var(--rf-tone, 0.3s cubic-bezier(1, 0, 0.28, 1)), translate 0.45s cubic-bezier(1, 0, 0.28, 1) !important; }
+  html[data-lm-page="home"] body:has(> .rfP > a:hover) > header { translate: 0 20px;
+    transition: box-shadow var(--rf-tone, 0.3s cubic-bezier(1, 0, 0.28, 1)), translate 0.5s cubic-bezier(0.72, 0, 0, 1) !important; }
+}
+@supports (corner-shape: squircle) {
+  .rfP__pill { corner-shape: squircle; }
+}

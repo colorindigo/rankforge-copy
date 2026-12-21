@@ -1,0 +1,80 @@
+/* E12 · Ховер кнопок как на WW: заливка ↔ контур, надпись и стрелка перекатываются (решение владельца, как на lovemobile)
+   Владелец 14.12.2026: «давай подумаем еще какие-то вариации анимации кнопок при наведении, что-то как на ww но иначе»;
+   следом: «ховеры норм но нужно как-то менять на бордер и заливку и обратно как на первом… и текст тоже что-то делает и
+   стрелки если есть». Из пяти показанных вариантов выбран A: «берем а».
+   Где: главная, 17 кнопок и «Close» в открытом мобильном меню:
+   • шапка: «Log in», «Start for free»;
+   • хиро: «Start free», «Book a demo»;
+   • «Start now», «See pricing»;
+   • три жёлтые в «Three ways to move up»;
+   • «Open the platform»;
+   • кнопки кейсов;
+   • «Pick a time»;
+   • финальный «Start free»;
+   • подвал;
+   • «OK» в баннере куки.
+   Текстовые ссылки «Learn more» и «Buy app installs» — отдельной правкой E15.
+   Было: жёлтая — прозрачность 0.85 за 0.15 с; белая — смена фона за 0.15 с; кривая сайта.
+   Стало, при наведении:
+   • заливка сжимается до 90 % × 80 % и гаснет (0.45 с);
+   • проступает контур 1.6 px:
+     — на светлом фоне чернилами;
+     — на тёмном в цвет заливки кнопки (жёлтый, белый);
+   • надпись уезжает вверх, снизу поднимается её копия в цвете контура (0.35 с);
+   • стрелка, если она есть, уезжает вправо, слева въезжает копия (0.35 с).
+   Кнопка в контур (без заливки, см. E13) — наоборот: заливается белым из 90 % × 80 %, подпись становится чернильной.
+   Уход курсора возвращает всё обратно. Фокус с клавиатуры (:focus-visible) — то же, что наведение.
+   Кривые — пара владельца: наведение cubic-bezier(0.72, 0, 0, 1), уход cubic-bezier(1, 0, 0.28, 1).
+   Скругление 12 остаётся, как на сайте.
+   В исходнике: компонент Button рисует
+   • слой заливки отдельным элементом;
+   • надпись дважды (видимая и копия aria-hidden);
+   • стрелку дважды.
+   Цвет контура задаётся тоном секции (светлая / тёмная). */
+:root {
+  --rf-in: cubic-bezier(0.72, 0, 0, 1);
+  --rf-out: cubic-bezier(1, 0, 0.28, 1);
+}
+.rfB {
+  position: relative; isolation: isolate; overflow: hidden; opacity: 1 !important;
+  box-shadow: inset 0 0 0 1.6px transparent !important;
+  transition: box-shadow 0.45s var(--rf-out) !important;
+}
+.rfB:not(.rfB--read) { background-color: transparent !important; }   /* заливку рисует слой .rfB__fill */
+.rfB.is-h { box-shadow: inset 0 0 0 1.6px var(--rfHO) !important; transition-timing-function: var(--rf-in) !important; }
+/* кнопка в контур (E13): контур 1.6 в цвет подписи остаётся и при наведении — заливка того же цвета встаёт внутрь него.
+   Цвет контура меняется только вместе с фоном шапки, поэтому время и кривая у них одни (--rf-tone из E11) */
+.rfB--out { transition: box-shadow var(--rf-tone, 0.3s cubic-bezier(1, 0, 0.28, 1)) !important; }
+.rfB--out, .rfB--out.is-h { box-shadow: inset 0 0 0 1.6px var(--rfLc) !important; }
+.rfB.rfB--read, .rfB.rfB--read *, .rfB.rfB--still, .rfB.rfB--still * { transition: none !important; }
+
+.rfB__fill { position: absolute !important; inset: 0; z-index: 0; border-radius: inherit; pointer-events: none;
+  background: var(--rfF); transition: transform 0.45s var(--rf-out), opacity 0.4s var(--rf-out); }
+.rfB.is-h .rfB__fill { opacity: 0; transform: scaleY(0.8) scaleX(0.9); transition-timing-function: var(--rf-in); }
+.rfB--out .rfB__fill { background: var(--rfHF); opacity: 0; transform: scaleY(0.8) scaleX(0.9); }
+.rfB--out.is-h .rfB__fill { opacity: 1; transform: none; }
+
+.rfB > .rfB__g, .rfB > .rfB__ar { position: relative; z-index: 1; }
+.rfB__g { display: inline-flex; align-items: center; }
+.rfB__t { display: inline-grid; overflow: hidden; vertical-align: top; }
+.rfB__o, .rfB__c { grid-area: 1 / 1; display: block; white-space: nowrap;
+  transition: transform 0.35s var(--rf-out), opacity 0.35s var(--rf-out); }
+.rfB__o { color: var(--rfLc); }
+.rfB--out .rfB__o { transition: transform 0.35s var(--rf-out), opacity 0.35s var(--rf-out), color var(--rf-tone, 0.3s cubic-bezier(1, 0, 0.28, 1)); }
+.rfB__c { color: var(--rfHO); opacity: 0; transform: translateY(70%) scale(0.9); }
+.rfB--out .rfB__c { color: var(--rfHL); }
+.rfB.is-h .rfB__o { opacity: 0; transform: translateY(-70%) scale(0.9); transition-timing-function: var(--rf-in); }
+.rfB.is-h .rfB__c { opacity: 1; transform: none; transition-timing-function: var(--rf-in); }
+
+.rfB__ar { display: inline-grid; overflow: hidden; flex: none; }
+.rfB__aro, .rfB__arc { grid-area: 1 / 1; display: block; line-height: 0;
+  transition: transform 0.35s var(--rf-out), opacity 0.35s var(--rf-out); }
+.rfB__aro { color: var(--rfLc); }
+.rfB__arc { color: var(--rfHO); opacity: 0; transform: translateX(-100%); }
+.rfB--out .rfB__arc { color: var(--rfHL); }
+.rfB.is-h .rfB__aro { opacity: 0; transform: translateX(100%); transition-timing-function: var(--rf-in); }
+.rfB.is-h .rfB__arc { opacity: 1; transform: none; transition-timing-function: var(--rf-in); }
+
+@media (prefers-reduced-motion: reduce) {
+  .rfB, .rfB * { transition-duration: 0.01s !important; }
+}

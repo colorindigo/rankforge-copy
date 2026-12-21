@@ -1,0 +1,23 @@
+/* E19 · Форма «Talk to a person»: тёмные поля, белая рамка активного, стрелки у списков
+   Где: главная, раздел «BOOK A DEMO», форма справа: поля Name, Work email, App Store or Google Play link и списки
+   Main store country, What you want to fix.
+   Владелец 16.12.2026: «бордер активной области белый, а не фиолетовый, и давай внутренние фоны в формах сделаем тёмным
+   фоном, и пропустил стрелки у двух дропдаунов нижних».
+   Было:
+   • заливка полей — 7 % белого поверх серой плашки;
+   • рамка активного поля — 2 px, сиреневая (--color-violet-200);
+   • у обоих списков стрелки нет: стоит appearance-none, место справа оставлено (pr-8), а саму стрелку не поставили —
+     список не отличить от обычного поля.
+   Стало:
+   • заливка полей — фон страницы, ink-900 (#0B0B0C);
+   • рамка активного поля — те же 2 px, белая (--fg);
+   • справа в списке стрелка вниз 16 × 16, белая, отступ от края 12 — тот же рисунок, что в меню шапки (lucide ChevronDown).
+   В исходнике: .ground-ink .demo-field — background: var(--color-ink-900); .ground-ink .demo-field:focus —
+   outline-color: var(--fg); select обернуть в relative и положить поверх иконку ChevronDown (h-4 w-4, absolute right-3,
+   pointer-events-none, text-fg). В копии стрелка нарисована фоном. */
+[data-lm-page="home"] .ground-ink .demo-field { background-color: var(--color-ink-900) !important; }
+[data-lm-page="home"] .ground-ink .demo-field:focus { outline-color: var(--fg) !important; }
+[data-lm-page="home"] .ground-ink select.demo-field {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important; background-position: right 12px center !important; background-size: 16px 16px !important;
+}

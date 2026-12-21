@@ -1,0 +1,46 @@
+/* E28 · «Get indexed»: видно поле поиска, между строками выдачи бледные линии
+   Где: главная, «Three ways to move up», карточка «Get indexed» — поле «free vpn» и пять приложений под ним.
+   Было: поле и строки — белые плашки (--bg-card) на белой карточке: ни поля, ни границ строк не видно.
+   Стало (владелец 16.12.2026: «тут нужно, чтоб видна была форма поиска и сепараторы между выдачами, но очень бледные, почти
+   незаметные»):
+   • поле поиска — фон страницы (--bg), как у поля «Search keywords» в примере к шагам ниже;
+   • между строками — линия 1 px, чернила 6 %, по ширине содержимого строки. Рядом с фиолетовой строкой «Your app» линий
+     нет: край ей даёт своя заливка;
+   • строка «Your app» на сайте то есть, то нет. Раньше она гасла на месте, и под ней оставалась дыра. Теперь она
+     разворачивается сверху вниз и отодвигает нижнюю строку «Relay», а пропадая, сворачивается, и «Relay» подтягивается под
+     «Tunnel» («когда пропадает, то нижний подтягивается с изингом, а когда появляется, то уезжает в момент появления, как бы
+     раздвигает нижний»). 0.7 с, вперёд cubic-bezier(0.72, 0, 0, 1), назад cubic-bezier(1, 0, 0.28, 1); высота карточки не
+     меняется. Пока «Your app» скрыта, между «Tunnel» и «Relay» стоит такая же бледная линия.
+   В исходнике: фон поля — bg-bg вместо bg-bg-card; линия — отдельный элемент между соседними обычными строками,
+   посередине промежутка 8 px; у обёртки «Your app» вместо translateY — clip-path, у строки под ней — translateY на высоту
+   строки с промежутком (62 px). */
+[data-lm-page="home"] main .grid.gap-2 > .rounded-full.bg-bg-card { background: var(--bg) !important; }
+[data-lm-page="home"] main .grid.gap-2:has(> .rounded-full.bg-bg-card) > .rounded-card { position: relative; }
+[data-lm-page="home"] main .grid.gap-2:has(> .rounded-full.bg-bg-card) > .rounded-card + .rounded-card::before {
+  content: ""; position: absolute; left: 12px; right: 12px; top: -4.5px; height: 1px;
+  background: color-mix(in srgb, var(--fg) 6%, transparent);
+}
+
+/* обёртка «Your app»: сайт ставит ей opacity 1 или 0 */
+[data-lm-page="home"] main .grid.gap-2:has(> .rounded-full.bg-bg-card) > .rounded-card + div:not(.rounded-card) {
+  transform: none !important; clip-path: inset(0 0 0 0 round 12px);
+  transition: clip-path 0.7s cubic-bezier(0.72, 0, 0, 1), opacity 0.7s cubic-bezier(0.72, 0, 0, 1) !important;
+}
+[data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card) + .rounded-card { transition: transform 0.7s cubic-bezier(0.72, 0, 0, 1); }
+[data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card) + .rounded-card::before {
+  content: ""; position: absolute; left: 12px; right: 12px; top: -4.5px; height: 1px;
+  background: color-mix(in srgb, var(--fg) 6%, transparent); opacity: 0; transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card):is([style*="opacity: 0"], [style*="opacity:0"]) {
+  clip-path: inset(0 0 100% 0 round 12px) !important; transition-timing-function: cubic-bezier(1, 0, 0.28, 1) !important;
+}
+[data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card):is([style*="opacity: 0"], [style*="opacity:0"]) + .rounded-card {
+  transform: translateY(calc(-100% - 8px)); transition-timing-function: cubic-bezier(1, 0, 0.28, 1);
+}
+[data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card):is([style*="opacity: 0"], [style*="opacity:0"]) + .rounded-card::before {
+  opacity: 1; transition-delay: 0.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card),
+  [data-lm-page="home"] main .grid.gap-2 > .rounded-card + div:not(.rounded-card) + .rounded-card { transition: none !important; }
+}

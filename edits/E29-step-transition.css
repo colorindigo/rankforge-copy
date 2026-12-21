@@ -1,0 +1,60 @@
+/* E29 · «How a campaign runs»: плавный переход между шагами
+   Где: главная, «How a campaign runs» — три шага слева и пример справа. Шаги переключаются сами раз в 5 с и по нажатию.
+   Было: жёлтый кружок гас у одного номера и загорался у другого, описание пропадало и появлялось целиком — список
+   прыгал на высоту двух строк, пример справа подменялся мгновенно.
+   Стало (владелец 16.12.2026: «тут сделать анимацию перехода какую-то плавную и наглядную, а не так, что прыгает всё»):
+   • жёлтый круг один: у старого номера он схлопывается в точку (0.3 с, кривая «назад» cubic-bezier(1, 0, 0.28, 1)) и
+     раскрывается из точки у нового (0.5 с, кривая «вперёд» cubic-bezier(0.72, 0, 0, 1)); у пройденного шага остаётся
+     чёрный круг с галочкой (как и было на сайте). Владелец 19.12.2026: «жёлтая иконка не переезжает в другой раздел тупо,
+     а схлопывается в точку и разворачивается из точки в другом разделе с изингом». Сначала круг ехал от номера к номеру;
+   • пока пример играет, по краю жёлтого круга растёт чернильная обводка 1.6 px: от верхней точки по часовой стрелке, ровно
+     за 5 с до смены шага; замкнулась — круг поехал дальше («когда проигрывает видео, нужна индикация в кружке в виде
+     строука»). Шаг выбрали нажатием — автосмена останавливается, как и сейчас на сайте, и обводка
+     гаснет (решение владельца 17.12.2026: остановку оставить);
+   • чёрточки между кружками — 1.6 px, как контур кнопок, и почти незаметные: 6 % чернил, тот же тон, что у линий в выдаче
+     (E28). Было: 1 px, 16 %, а после пройденного шага чёрные («толщиной как бордер у кнопок, но сами бледно-серые»);
+   • описание старого шага складывается, нового — раскрывается, в том же движении: список не прыгает;
+   • пример справа не двигается: старый гаснет, новый проявляется на том же месте, 0.2 с и 0.45 с, cubic-bezier(0.4, 0, 0.2, 1);
+   • блок справа — по высоте содержимого («нафига такой высокий блок, если все три меньше, и тут дыры; и сделай, чтоб не
+     прыгали графики при переключении»). Было: 460 px при содержимом 261, 281 и 293, каждое стояло по центру, и заголовок
+     примера на каждом шаге был на новом месте. Стало: у всех трёх одна высота (293, по самому высокому — графику), отступ
+     от края 32 со всех сторон, заголовок и низ примера на одном месте; у ключевых слов поле,
+     слова и «Installs per day» стоят через равные промежутки, у позиций строки чуть выше;
+   • описание — 0.7 с, кривая cubic-bezier(0.72, 0, 0, 1).
+   При prefers-reduced-motion переход мгновенный, автосмены нет (как и было).
+   В исходнике (CampaignStepper): круг — один элемент в списке шагов; при смене шага scale 1 → 0 на старом месте, затем
+   translateY = верх активного номера в конечной раскладке и scale 0 → 1;
+   описание — строка сетки 0fr → 1fr вместо hidden; у примера — выход и вход с ключом шага; обводка — svg-круг в жёлтом круге с
+   ключом шага, stroke-dashoffset 1 → 0 линейно за те же 5000 мс, что setInterval, и только пока он идёт (блок виден, шаг не
+   выбирали). Образец — E29-step-transition.js. */
+[aria-label="Campaign steps"].rfS { position: relative; --rfs: 0.7s cubic-bezier(0.72, 0, 0, 1); }
+.rfS__d { position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 999px; background: var(--accent); z-index: 1;
+  pointer-events: none; }
+.rfS.rfS--still .rfS__d { transition: none !important; }
+.rfS [role="tab"] { grid-template: 32px / 32px; font-size: 0 !important; transition: background-color 0.2s ease, box-shadow 0.2s ease !important; }
+/* кольцо (или чёрный круг) нового шага остаётся на месте, пока жёлтый круг его не накроет */
+.rfS [role="tab"][aria-selected="true"] { background: transparent !important; box-shadow: none !important; transition-delay: 0.45s !important; }
+.rfS [role="tab"]::after { content: attr(data-n); font-size: var(--rfSz, 15px); grid-area: 1 / 1; position: relative; z-index: 2; color: var(--fg); transition: opacity 0.2s ease; }
+.rfS [role="tab"].stepper-done::after { opacity: 0; }
+.rfS [role="tab"] > svg { grid-area: 1 / 1; position: relative; z-index: 2; color: var(--color-white-000); animation: rfS-ok 0.45s 0.2s cubic-bezier(0.72, 0, 0, 1) both; }
+@keyframes rfS-ok { from { opacity: 0; transform: scale(0.4); } }
+.rfS__r { position: absolute; inset: 0; width: 32px; height: 32px; transform: rotate(-90deg); fill: none; stroke: var(--fg); stroke-width: 1.6; opacity: 0; }
+.rfS [role="tab"] + span { width: 1.6px; background: color-mix(in srgb, var(--fg) 6%, transparent) !important; }
+.rfS button[aria-hidden] { display: grid; grid-template-rows: auto 0fr; align-content: start; transition: grid-template-rows var(--rfs), opacity 0.5s cubic-bezier(0.72, 0, 0, 1) !important; }
+.rfS [role="presentation"]:has([aria-selected="true"]) > button[aria-hidden] { grid-template-rows: auto 1fr; }
+.rfS button[aria-hidden] > p { display: block !important; min-height: 0; margin: 0 !important; overflow: hidden; transition: opacity 0.45s cubic-bezier(0.72, 0, 0, 1) 0.12s; }
+.rfS button[aria-hidden] > p::before { content: ""; display: block; height: 8px; }
+.rfS button[aria-hidden] > p[hidden] { opacity: 0; transition: opacity 0.3s cubic-bezier(0.72, 0, 0, 1); }
+.rfS__g { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.rfS__g *, .rfS__g *::before, .rfS__g *::after { animation-duration: 0.001s !important; animation-delay: 0s !important; transition: none !important; }
+/* блок справа: одна высота на все три примера */
+[data-lm-page="home"] #campaign-step-panel { height: auto !important; min-height: 0; padding: 12px; }
+[data-lm-page="home"] #campaign-step-panel .tile-inner { display: flex; flex-direction: column; min-height: 293px; }
+[data-lm-page="home"] #campaign-step-panel .tile-inner > .relative:has(> .flex-wrap) { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+[data-lm-page="home"] #campaign-step-panel .tile-inner .flex-wrap { max-width: 540px; }   /* шесть слов всегда в две строки */
+[data-lm-page="home"] #campaign-step-panel .tile-inner > .relative:has(> .flex-wrap) > div { margin: 0; }
+[data-lm-page="home"] #campaign-step-panel .tile-inner > .grid { flex: 1; }
+@media (max-width: 639px) { [data-lm-page="home"] #campaign-step-panel .tile-inner { min-height: 285px; } }   /* отступы карточки там 16, а не 20 */
+@media (prefers-reduced-motion: reduce) {
+  .rfS, .rfS *, .rfS *::after { transition: none !important; animation: none !important; }
+}

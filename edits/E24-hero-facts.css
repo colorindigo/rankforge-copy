@@ -1,0 +1,15 @@
+/* E24 · Первый экран: три факта под кнопками через точку, без галочек
+   Где: главная, первый экран, строка «Free keyword tracker · No credit card · iOS and Android» под кнопками.
+   Было: три пункта с белыми галочками, между пунктами 24 px.
+   Стало (владелец 16.12.2026: «галочки нафиг, просто через точку в центре»): галочек нет, между пунктами точка «·» тем же
+   цветом, что текст, по 10 px с каждой стороны; строка по центру. На телефоне кегль 13 и по 6 px у точки — три факта
+   встают в одну строку.
+   В исходнике: у списка убрать иконки lucide-check и gap-x-6, между пунктами поставить «·». */
+[data-lm-page="home"] main ul.justify-center > li:has(> svg.lucide-check) { gap: 0; }
+[data-lm-page="home"] main ul.justify-center > li > svg.lucide-check { display: none; }
+[data-lm-page="home"] main ul.justify-center:has(> li > svg.lucide-check) { column-gap: 0; }
+[data-lm-page="home"] main ul.justify-center > li:has(> svg.lucide-check):not(:last-child)::after { content: "·"; margin-inline: 10px; }
+@media (max-width: 639px) {
+  [data-lm-page="home"] main ul.justify-center:has(> li > svg.lucide-check) { font-size: 13px !important; }
+  [data-lm-page="home"] main ul.justify-center > li:has(> svg.lucide-check):not(:last-child)::after { margin-inline: 6px; }
+}

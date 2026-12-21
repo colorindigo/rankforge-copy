@@ -1,0 +1,32 @@
+/* E23 · Скругления — сквирклом: кнопки, поля и форма, карточки, иконки приложений
+   Где: главная — все кнопки (шапка, первый экран, разделы, форма, подвал, плашка cookie), поля и плашка формы «Talk to a
+   person», белые карточки и панели, обложки кейсов, верх и низ светлых разделов, иконки
+   приложений в примерах.
+   Было: углы — дуга окружности.
+   Стало (владелец 16.12.2026: «все кнопки и скругления у форм делать сквирклом, как мы обычно делаем»): углы —
+   сквиркл, как при сглаживании 100 % в Figma. На глаз радиусы те же: 12 у кнопок, полей и карточек, 24 у панелей, 28 у
+   крупных плашек. Число в стиле больше в 1.83 раза: сквиркл с тем же числом выглядит острее дуги.
+   Работает в Chrome и Edge с версии 139. Safari и Firefox corner-shape пока не знают: для них всё внутри @supports,
+   углы остаются прежними дугами.
+   Не трогали: круглые чипы и переключатели, корпус телефона, мелкие детали внутри примеров интерфейса.
+   В исходнике: рядом с --radius-button, --radius-card, --radius-panel, --radius-sheet добавить corner-shape: squircle и
+   под @supports поднять сами переменные до 22, 22, 44 и 51 px; углам со своим числом — то же умножение. */
+@supports (corner-shape: squircle) {
+  [data-lm-page="home"] .rounded-button,
+  [data-lm-page="home"] .rounded-card,
+  [data-lm-page="home"] .demo-field,
+  [data-lm-page="home"] [style*="--radius-card"] { border-radius: 22px !important; corner-shape: squircle; }
+  [data-lm-page="home"] .rfB__fill { corner-shape: squircle; }
+  [data-lm-page="home"] .rounded-panel,
+  [data-lm-page="home"] [style*="--radius-panel"] { border-radius: 44px !important; corner-shape: squircle; }
+  [data-lm-page="home"] [style*="--radius-sheet"] { border-radius: 51px !important; corner-shape: squircle; }
+  [data-lm-page="home"] .site-frame main > .ground-ink + :not(.ground-ink) { border-top-left-radius: 51px; border-top-right-radius: 51px; corner-shape: squircle; }
+  [data-lm-page="home"] .site-frame main > :not(.ground-ink):has(+ .ground-ink) { border-bottom-left-radius: 51px; border-bottom-right-radius: 51px; corner-shape: squircle; }
+  [data-lm-page="home"] main .tile-inner[style*="border-radius:18px"],
+  [data-lm-page="home"] main .kg-panel { border-radius: 33px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .track-card { border-radius: 26px !important; corner-shape: squircle; }
+  [data-lm-page="home"] main .hero-screen { border-radius: 40px; corner-shape: squircle; }
+  [data-lm-page="home"] main .hero-screen-in { border-radius: 26px; corner-shape: squircle; }
+  @media (max-width: 900px) { [data-lm-page="home"] main .hero-screen { border-radius: 26px; } [data-lm-page="home"] main .hero-screen-in { border-radius: 20px; } }
+  [data-lm-page="home"] [style*="/rankforge-copy/mock/apps/"] { border-radius: 48% !important; corner-shape: squircle; }
+}

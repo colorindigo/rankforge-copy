@@ -1,0 +1,33 @@
+/* E25 · Меню шапки: пункт под мышью яркий, остальные гаснут
+   Где: шапка на десктопе (от 1024 px), ряд «Services, Platforms, Solutions, Resources, Pricing, MCP, Book a demo».
+   Было: при наведении цвет пунктов не менялся (белый 78 %, на светлой шапке — чернила той же плотности).
+   Стало (владелец 16.12.2026: «в меню наверху тот же эффект от ховера, когда выделенный элемент остаётся яркий, а
+   остальные гаснут»): тот же приём, что у вопросов (E17):
+   • пункт под мышью — 100 % (--fg), остальные вместе со стрелками — 32 % того же цвета;
+   • пока открыто выпадающее меню и мышь внутри него, яркой остаётся его кнопка;
+   • мягко: гаснет и загорается за 0.45 с, возвращается за 0.7 с, кривая cubic-bezier(0.4, 0, 0.2, 1) — владелец: «нежнее
+     делать выход из анимации и приход, когда наводим на отдельный элемент меню, также и в верхнем меню, а то дёргано».
+     Пара кривых сайта крутая посередине, на смене яркости это щелчок; она остаётся у движения;
+   • яркость меняет прозрачность пункта, а не цвет: цвет меняется только вместе с фоном шапки (E11), и одно другому не
+     мешает. Работает на тёмной и светлой шапке;
+   • зона наведения у каждого пункта — во всю высоту шапки и до середины промежутка: между пунктами ряд не мигает.
+   Кнопки «Log in» и «Start for free» не участвуют. На телефоне (hover: none) ничего не гаснет.
+   В исходнике: правило наведения у nav шапки, прозрачный слой зоны наведения у пунктов. */
+[data-lm-page="home"] {
+  --rf-dim-in: 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  --rf-dim-out: 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@media (hover: hover) {
+  [data-lm-page="home"] body > header { --rf-rest: 0.78; }
+  [data-lm-page="home"] body.header-light > header { --rf-rest: 0.72; }
+  [data-lm-page="home"] body > header nav > a, [data-lm-page="home"] body > header nav > div > button {
+    position: relative; color: var(--fg); opacity: var(--rf-rest);
+    transition: color var(--rf-tone, 0.3s cubic-bezier(1, 0, 0.28, 1)), opacity var(--rf-dim-out);
+  }
+  [data-lm-page="home"] body > header nav > a::after { content: ""; position: absolute; inset: -24px -13px; }
+  [data-lm-page="home"] body > header nav > div > button::after { content: ""; position: absolute; inset: 0 -13px; }
+  [data-lm-page="home"] body > header nav:has(> :hover) > a, [data-lm-page="home"] body > header nav:has(> :hover) > div > button {
+    opacity: 0.32; transition: color var(--rf-tone, 0.3s cubic-bezier(1, 0, 0.28, 1)), opacity var(--rf-dim-in);
+  }
+  [data-lm-page="home"] body > header nav > a:hover, [data-lm-page="home"] body > header nav > div:hover > button { opacity: 1 !important; }
+}

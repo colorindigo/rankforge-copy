@@ -1,0 +1,64 @@
+/* E21 · Подвал: ровные колонки ссылок, внизу крупное название и знак
+   Где: главная, подвал.
+   Было: слева логотип, описание, кнопки и почта, справа четыре колонки ссылок; внизу линия и строка «Copyright…».
+   Стало (владелец 16.12.2026, по образцу подвала Quartr: «попробовать такой футер, но у нас будет тёмный»):
+   • пять колонок одной ширины: Services, Solutions, Company, Legal, последняя — описание, кнопки и почта;
+   • заголовки колонок белые, 15 / 600; ссылки 14 px, белый 60 % (--fg-muted), без подчёркивания; от заголовка до списка 20 px, шаг ссылок 12 px;
+   • наведение — как у меню и вопросов: ссылка под мышью белая, остальное в её столбце вместе с заголовком гаснет до 32 %,
+     соседние столбцы не меняются; мягко, как в меню: 0.45 с туда, 0.7 с обратно («такой же ховер, как и везде: по ховеру столбец сереет, а выделенный раздел
+     белеет»). Зона наведения ссылки доходит до середины промежутка: между ссылками столбец не мигает;
+   • внизу название rankforge белым, почти на четыре колонки; справа от него, в пятой колонке, у нижнего края — знак
+     64 × 64, под ним «Platform» и копирайт 12 px. Всё это стоит по левому краю пятой колонки, под описанием и кнопками
+     (знак сюда перенёс владелец 16.12.2026: «иконку названия сюда лучше», сначала она стояла сверху слева);
+   • у «Platform» вместо знака «↗» — иконка: квадрат со стрелкой в правый верхний угол. Основа — lucide
+     square-arrow-out-up-right, углы квадрата круглее: 6 на сетке 24 вместо 2 («бери иконку более кругленькую»).
+     14 × 14, штрих 2 на сетке 24 = 1.17 px — как у стрелок 14 px в меню и в полосе акции; при наведении
+     подчёркивания нет («тут иконку нормальную, есть в наборах… и толщину проверь»);
+   • линии над нижней строкой нет;
+   • ниже 1024 px колонки по две в ряд, описание с кнопками — первым и на всю ширину, название — на всю ширину, под
+     ним знак 48 × 48 и подписи.
+   Тексты, ссылки и их порядок не менялись; после предлогов и союзов пробел неразрывный, чтобы «for» и «or» не висели в
+   конце строки.
+   В исходнике: вместо картинки logo-dark.svg — ничего (знак уходит вниз); сетку сделать
+   из пяти равных колонок, блок с описанием поставить последним; в нижнюю строку первыми добавить название и знак
+   картинками (edits/footer/wordmark.svg и edits/footer/mark.svg, оба вырезаны из logo-dark.svg). Разметка — в E21-footer.js. */
+[data-lm-page="home"] footer:has(.rfF__word) { padding-top: 72px; padding-bottom: 48px; }
+[data-lm-page="home"] footer .rfF__mark { display: block; width: 48px; height: 48px; }
+[data-lm-page="home"] footer .rfF__word { display: block; width: 100%; height: auto; }
+[data-lm-page="home"] footer .grid img[src="/rankforge-copy/logo-dark.svg"] { display: none; }
+[data-lm-page="home"] footer .grid img[src="/rankforge-copy/logo-dark.svg"] + p { margin-top: 0; }
+[data-lm-page="home"] footer .grid > div:first-child { grid-column: 1 / -1; }
+[data-lm-page="home"] footer .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+
+[data-lm-page="home"] footer .grid span.font-mono { font-size: 15px; line-height: 20px; font-weight: 600; color: var(--fg); margin-bottom: 20px; }
+[data-lm-page="home"] footer .grid ul { gap: 12px; }
+[data-lm-page="home"] footer .grid li { display: flex; }
+[data-lm-page="home"] footer .grid li a, [data-lm-page="home"] footer .grid p { text-wrap: balance; }
+[data-lm-page="home"] footer .grid li a { position: relative; line-height: 20px; color: var(--fg-muted); transition: color var(--rf-dim-out, 0.7s cubic-bezier(0.4, 0, 0.2, 1)); }
+[data-lm-page="home"] footer .grid li a::after { content: ""; position: absolute; inset: -6px 0; }
+[data-lm-page="home"] footer .grid span.font-mono { transition: color var(--rf-dim-out, 0.7s cubic-bezier(0.4, 0, 0.2, 1)); }
+[data-lm-page="home"] footer .grid ~ div a { transition: color var(--rf-dim-out, 0.7s cubic-bezier(0.4, 0, 0.2, 1)); }
+@media (hover: hover) {
+  [data-lm-page="home"] footer .grid > div:has(li a:hover) li a:not(:hover),
+  [data-lm-page="home"] footer .grid > div:has(li a:hover) > span.font-mono { color: color-mix(in srgb, var(--fg) 32%, transparent); transition: color var(--rf-dim-in, 0.45s cubic-bezier(0.4, 0, 0.2, 1)); }
+  [data-lm-page="home"] footer .grid li a:hover,
+  [data-lm-page="home"] footer .grid ~ div a:hover { color: var(--fg); text-decoration: none; transition: color var(--rf-dim-in, 0.45s cubic-bezier(0.4, 0, 0.2, 1)); }
+}
+
+[data-lm-page="home"] footer .grid ~ div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 24px; margin-top: 64px; padding-top: 0; border-top: 0; font-size: 13px; line-height: 20px; }
+[data-lm-page="home"] footer .grid ~ div > .rfF__word { grid-column: 1 / -1; margin-bottom: 24px; }
+[data-lm-page="home"] footer .grid ~ div > .rfF__mark { grid-column: 1 / -1; margin-bottom: 8px; }
+[data-lm-page="home"] footer .grid ~ div > a { order: 1; }
+[data-lm-page="home"] footer .grid ~ div > a .rfF__ext { display: block; width: 14px; height: 14px; flex: none; }
+[data-lm-page="home"] footer .grid ~ div > a:has(.rfF__ext) { gap: 6px; text-decoration: none; }
+[data-lm-page="home"] footer .grid ~ div > a:has(.rfF__ext) > span { display: none; }
+
+@media (min-width: 1024px) {
+  [data-lm-page="home"] footer .grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px; }
+  [data-lm-page="home"] footer .grid > div:first-child { grid-column: auto; order: 1; }
+  [data-lm-page="home"] footer .grid ~ div { grid-template-columns: repeat(5, minmax(0, 1fr)); grid-template-rows: 1fr auto auto; gap: 4px 32px; margin-top: 96px; font-size: 12px; }
+  [data-lm-page="home"] footer .grid ~ div > .rfF__word { grid-column: 1 / 5; grid-row: 1 / 4; align-self: end; width: 92%; margin-bottom: 0; }
+  [data-lm-page="home"] footer .grid ~ div > .rfF__mark { grid-column: 5; grid-row: 1; align-self: end; width: clamp(48px, 4.5vw, 64px); height: auto; margin-bottom: 20px; }
+  [data-lm-page="home"] footer .grid ~ div > a { grid-column: 5; grid-row: 2; justify-self: start; order: 0; }
+  [data-lm-page="home"] footer .grid ~ div > span { grid-column: 5; grid-row: 3; }
+}
