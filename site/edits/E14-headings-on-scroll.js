@@ -150,6 +150,7 @@
       if (document.readyState !== 'complete') window.addEventListener('load', function () { setTimeout(on, 900); });
       else setTimeout(on, 300);
     },
-    off: off
+    off: off,
+    rescan: function () { if (active) { scan(); wake(); } }   // E01 сменила текст подписи — собрать её заново сразу
   };
 })();
