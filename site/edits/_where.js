@@ -27,7 +27,7 @@
   }
   var files = Array.from(document.querySelectorAll('link[href*="/edits/E"]')).map(function (l) { return l.getAttribute('href').split('?')[0]; });
   function norm(sel) {
-    return sel.replace(/\[data-lm-page="[\w-]+"\]\s*/g, '')
+    return sel.replace(/\[data-lm-page(?:="[\w-]+")?\](?::not\(\[data-lm-page="[\w-]+"\]\))?\s*/g, '')
       .replace(/body(\.header-light|:not\(\.header-light\)|\.header-top)/g, 'body')
       .replace(/::?(before|after|placeholder|details-content)/g, '')
       .replace(/:has\(> :hover\)/g, '')

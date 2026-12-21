@@ -1,8 +1,8 @@
 # rankforge.com · правки оформления · главная
 
-Статус: **согласовано** · 21.12.2026 · правок: 37 (E01, E02, E03, E04, E05, E06, E07, E08, E09, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E37, E38, E39, E41, E42)
+Статус: **согласовано** · 21.12.2026 · правок: 38 (E01, E02, E03, E04, E05, E06, E07, E08, E09, E11, E12, E13, E14, E15, E16, E17, E18, E19, E20, E21, E22, E23, E24, E25, E26, E27, E28, E29, E30, E31, E32, E33, E37, E38, E39, E41, E42, E43)
 
-Проход — по главной странице, по каталогу признаков шаблонного оформления 0.4. Внутренние страницы пока не смотрели. Правки примерены только на главной. Но в исходнике они правят компоненты и общие стили, поэтому заденут и другие страницы. Насколько — видно в таблице «Где встречается» у каждой правки: шесть снятых страниц (главная, /about, /buy-keyword-installs, /case-studies, /get-indexed, /pricing). Если правку на других страницах пока не хочется, её можно ограничить главной.
+Проход — по главной странице, по каталогу признаков шаблонного оформления 0.4. Внутренние страницы пока не смотрели. Правки примерены только на главной, кроме теней: E43 переносит решения по теням на остальные страницы. В исходнике правки меняют компоненты и общие стили, поэтому заденут и другие страницы. Насколько — видно в таблице «Где встречается» у каждой правки: шесть снятых страниц (главная, /about, /buy-keyword-installs, /case-studies, /get-indexed, /pricing). Если правку на других страницах пока не хочется, её можно ограничить главной.
 
 Копия для примерки: папка `rankforge-copy`, запуск `python3 -I tools/serve.py 4185`, затем http://localhost:4185/. Копия живая: страница прода со скриптами сайта (хиро, меню, формы работают), недостающее докачивается с прода. В левом нижнем углу — панель «Правки»: каждая включается и выключается, клавиша E — все сразу.
 
@@ -1805,6 +1805,116 @@ footer .rfW__glint { opacity: 0; }
 
 ```css
 main div.relative:has(> div > a[href="/buy-app-ratings"]) > h3 + p { max-width: 19em; text-wrap: wrap; }
+```
+
+## E43 · Тени на остальных страницах — те же решения, что на главной (каталог: gray-shadow, double-edge)
+
+Владелец 21.12.2026, на внутренних страницах копии: «был ховер же и тени размытые и дефолтно теней не было под  
+карточками и блоками, откуда опять … серые»; «они не серые, они как в меню плавающем: цвет и разблюр».  
+Почему появились: правки E06, E07, E11 и E38 в копии стоят только на главной, а /about, /pricing, /case-studies,  
+/buy-keyword-installs и /get-indexed показывали прод как есть. В исходнике E06, E07 и E11 меняют стили компонентов и  
+накрывают все страницы сами; эта правка показывает это в копии и добавляет то, чего на главной нет.  
+Где: все страницы, кроме главной:  
+• карточки и панели — tile-light, tile-fill, tile-accent, tile-inner, kg-panel, step-panel, calc-card (/pricing);  
+кейсы на /case-studies (7), примеры кейсов на /buy-keyword-installs (12), три карточки цен на /buy-keyword-installs и  
+/get-indexed, «Three things we hold to» на /about;  
+• рамка скриншота в хиро (.hero-screen) на /buy-keyword-installs и /get-indexed;  
+• плашки поверх макетов: hero-corner в хиро (на /get-indexed — белая плашка, на /buy-keyword-installs — телефон),  
+toggle-card и таблица запросов у телефона (track-card);  
+• баннер куки и выпадающее меню шапки.  
+Было: у карточек серая тень (ink 4 % на 1/2 px и ink до 6 % ниже), у акцентных — ещё фиолетовое свечение; кольцо 0.5 px  
+у tile-inner и calc-card; у рамки скриншота тень ink 85 % на 40/70 px; у плашек поверх макетов тень ink 35–50 %, у  
+телефона в углу хиро — тень фильтром ink 45 % на 24/40 px; у  
+баннера куки серая shadow-lg; при наведении на кейсы — та же серая тень, чуть плотнее.  
+Стало, как на главной:  
+• в покое у карточек и панелей теней и колец нет — плашку от фона отделяет её цвет (E06);  
+• при наведении на карточку-ссылку (кейсы) — размытая тень 0 53px 79px в тоне сайта, 16 %, за 0.3 с, карточка не  
+двигается; появление карточек по очереди при прокрутке остаётся как на проде (E06);  
+• у рамки скриншота — только внутреннее кольцо (E07);  
+• плашки поверх макетов, баннер куки и меню шапки — тень плавающей плашки --rf-plate-shadow: размытие 72 px, тон —  
+фиолетовый с чернилами, 26 % (E11, E38); у телефона в углу хиро тень идёт по силуэту фильтром — тот же тон и  
+плотность, размытие прежнее, 40 px.  
+Не трогали: тени внутри интерфейса в телефоне — поле поиска, крестик, нижняя панель, ручки переключателей. Это часть  
+интерфейса App Store: без тени белое поле на белом экране пропадает (проверено снимком).  
+В исходнике: то же, что в E06, E07, E11; дополнительно у .tile-accent, .calc-card снять box-shadow; у .hero-corner и  
+.toggle-card — токен тени плашки вместо своей; у .hero-corner с телефоном в filter: drop-shadow — цвет токена.
+
+**Где встречается** (узлов в разметке, которую отдаёт сервер):
+
+| селектор | главная | /about | /buy-keyword-installs | /case-studies | /get-indexed | /pricing |
+|---|---|---|---|---|---|---|
+| `.tile-light:not(.ground-ink *):not(.tone-dark *)` | 13 | 0 | 5 | 7 | 1 | 0 |
+| `.tile-fill:not(.ground-ink *):not(.tone-dark *)` | 0 | 3 | 3 | 0 | 3 | 0 |
+| `.tile-accent:not(.ground-ink *):not(.tone-dark *)` | 0 | 0 | 2 | 0 | 1 | 0 |
+| `.tile-inner` | 5 | 0 | 1 | 7 | 1 | 0 |
+| `.kg-panel` | 1 | 0 | 1 | 0 | 0 | 0 |
+| `.calc-card` | 0 | 0 | 0 | 0 | 0 | 2 |
+| `.hero-screen` | 1 | 0 | 1 | 0 | 1 | 0 |
+| `.hero-corner:not(:has(.store-demo))` | 0 | 0 | 0 | 0 | 1 | 0 |
+| `.track-card` | 1 | 0 | 1 | 0 | 1 | 0 |
+| `[aria-label="Cookie notice"]` | 1 | 1 | 1 | 1 | 1 | 1 |
+| `body > header .rounded-card.bg-bg-card` | 4 | 4 | 4 | 4 | 4 | 4 |
+| `.hero-corner:has(.store-demo)` | 0 | 0 | 1 | 0 | 0 | 0 |
+| `body > header` | 1 | 1 | 1 | 1 | 1 | 1 |
+| `main :has(> .tile-link)` | 1 | 0 | 0 | 1 | 0 | 0 |
+| `main .tile-link:not(.ground-ink *)` | 3 | 0 | 0 | 7 | 0 | 0 |
+| `main .stagger > .tile-link:nth-child(2)` | 1 | 0 | 0 | 1 | 0 | 0 |
+| `main .stagger > .tile-link:nth-child(3)` | 1 | 0 | 0 | 1 | 0 | 0 |
+| `main .stagger > .tile-link:nth-child(4)` | 0 | 0 | 0 | 1 | 0 | 0 |
+| `main .stagger > .tile-link:nth-child(5)` | 0 | 0 | 0 | 1 | 0 | 0 |
+| `main .stagger > .tile-link:nth-child(6)` | 0 | 0 | 0 | 1 | 0 | 0 |
+| `.tile-link h3 > a` | 3 | 0 | 0 | 0 | 0 | 0 |
+
+**Что поменять** (так правка сделана в копии; в исходнике — то же значение в стилях компонента, без `!important`):
+
+```css
+.tile-light:not(.ground-ink *):not(.tone-dark *),
+.tile-fill:not(.ground-ink *):not(.tone-dark *) {
+  background: var(--color-white-000) !important;
+  box-shadow: none !important;
+}
+.tile-accent:not(.ground-ink *):not(.tone-dark *),
+.tile-inner,
+.kg-panel,
+.calc-card { box-shadow: none !important; }
+.hero-screen {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-white-000) 11%, transparent) !important;
+}
+.hero-corner:not(:has(.store-demo)),
+.track-card,
+[aria-label="Cookie notice"],
+body > header .rounded-card.bg-bg-card { box-shadow: var(--rf-plate-shadow) !important; }
+[aria-label="Cookie notice"] { border-color: transparent !important; }
+/* телефон в углу хиро — тень фильтром по силуэту, тот же тон, что у плашки */
+.hero-corner:has(.store-demo) {
+  filter: drop-shadow(0 24px 40px color-mix(in srgb, color-mix(in srgb, var(--color-violet-500) 60%, var(--color-ink-900)) 26%, transparent)) !important;
+}
+body > header { --shadow-overlay: var(--rf-plate-shadow); }
+
+main :has(> .tile-link) { isolation: isolate; }
+main .tile-link:not(.ground-ink *) {
+  z-index: 0;
+  transition: opacity 0.6s var(--rf-step, 0s), transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--rf-step, 0s),
+    box-shadow 0.3s ease, z-index 0s 0.3s !important;
+}
+main .stagger > .tile-link:nth-child(2) { --rf-step: 0.08s; }
+main .stagger > .tile-link:nth-child(3) { --rf-step: 0.16s; }
+main .stagger > .tile-link:nth-child(4) { --rf-step: 0.24s; }
+main .stagger > .tile-link:nth-child(5) { --rf-step: 0.32s; }
+main .stagger > .tile-link:nth-child(6) { --rf-step: 0.4s; }
+main .tile-link:not(.ground-ink *):hover { transform: none !important; }
+.tile-link h3 > a { text-decoration: none !important; }
+@media (hover: hover) {
+  main .tile-link:not(.ground-ink *):hover {
+    box-shadow: 0 53px 79px 0 color-mix(in srgb,
+      color-mix(in srgb, var(--color-violet-500) 30%, color-mix(in srgb, var(--color-ink-900) 60%, var(--color-white-000)))
+      16%, transparent) !important;
+    z-index: -1; transition-delay: 0s !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .tile-link:not(.ground-ink *) { transition: none !important; }
+}
 ```
 
 ## Замечено, но не правилось
